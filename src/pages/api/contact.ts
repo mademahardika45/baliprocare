@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { newId, saveRecord, queueNotification } from '../../lib/leads';
+import { originAllowed, forbidden } from '../../lib/origin';
 
 export const prerender = false;
 
@@ -7,6 +8,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');
   const done = () => (wantsJson ? Response.json({ ok: true }) : redirect('/contact?sent=1', 303));
   const fail = (status: number, error: string) => (wantsJson ? Response.json({ ok: false, error }, { status }) : redirect('/contact?error=1', 303));
+
+  if (!originAllowed(request)) return forbidden(wantsJson);
 
   let form: FormData;
   try {

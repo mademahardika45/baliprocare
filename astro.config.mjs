@@ -35,6 +35,9 @@ export default defineConfig({
       LEADS_DIR: envField.string({ context: 'server', access: 'public', default: './data' }),
     },
   },
+  // Built-in origin check off: behind Cloudflare/Caddy it rejected every real form submission (403).
+  // The form APIs check the Origin host themselves (src/lib/origin.ts).
+  security: { checkOrigin: false },
   // Smaller photos for fast mobile loads (target: under 3 s on mobile data)
   image: {
     service: { entrypoint: 'astro/assets/services/sharp', config: { webp: { quality: 70, effort: 5 } } },

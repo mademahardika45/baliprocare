@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import * as O from '../../lib/quote-options';
 import { newId, saveRecord, saveUploads, queueNotification } from '../../lib/leads';
 import { site } from '../../config';
+import { originAllowed, forbidden } from '../../lib/origin';
 
 export const prerender = false;
 
@@ -14,6 +15,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const done = () => (wantsJson ? Response.json({ ok: true, redirect: THANK_YOU }) : redirect(THANK_YOU, 303));
   const fail = (status: number, error: string, errors: Record<string, string> = {}) =>
     wantsJson ? Response.json({ ok: false, error, errors }, { status }) : redirect('/quote?error=1', 303);
+
+  if (!originAllowed(request)) return forbidden(wantsJson);
 
   let form: FormData;
   try {
