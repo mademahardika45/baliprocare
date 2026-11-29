@@ -10,7 +10,6 @@ const { class: cls = '' } = Astro.props;
 const time = (m: number) => `10:${String(12 + m).padStart(2, '0')}`;
 ---
 <div class:list={['chat-sim', cls]} role="img" aria-label="Example WhatsApp conversation: Bali Property Care sends a visit report with photos and a note, and the owner replies.">
-  <span class="tbd mb-2 inline-block">Contoh percakapan</span>
   <div class="chat-list">
     <div class="chat-msg in" data-wait="700">
       <p class="font-medium text-deep">Visit complete at your Canggu villa.</p>
@@ -59,7 +58,6 @@ const time = (m: number) => `10:${String(12 + m).padStart(2, '0')}`;
 
 <style is:global>
   .chat-sim { display: flex; flex-direction: column; width: 100%; max-width: 24rem; }
-  .chat-sim > .tbd { align-self: flex-start; }
   .chat-list {
     display: flex; flex-direction: column; justify-content: flex-end; gap: .5rem;
     flex: 1 1 auto; min-height: 22rem; overflow: hidden;

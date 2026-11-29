@@ -151,7 +151,7 @@ const why = [
   <!-- 7. Before and after -->
   <section class="wrap pb-20 md:pb-28">
     <SectionHead eyebrow="Before and after" title="The difference" tone2="a visit makes." align="split">
-      Drag the handle to compare. <span class="tbd ml-1">Foto contoh</span>
+      Drag the handle to compare.
     </SectionHead>
     <div class="grid gap-3 md:grid-cols-3">
       <div data-reveal="0"><BeforeAfter before="ba-pool-before" after="ba-pool-after" label="Pool" /></div>
@@ -169,19 +169,17 @@ const why = [
         <AreaMap class="mt-6" />
         <a href="/areas" class="btn btn-line mt-6 self-start">See the areas we cover <Icon name="arrow" class="arrow" /></a>
       </div>
-      <div class="grid gap-3">
-        {[{ img: 'villa-suite', area: 'Uluwatu' }, { img: 'pool-lush', area: 'Canggu' }].map((tm, i) => (
-          <figure class="card grid overflow-hidden sm:grid-cols-[180px_1fr]" data-reveal={i}>
-            <div class="relative h-40 sm:h-auto">
-              <Image src={photo(tm.img)} alt={alts[tm.img] ?? ''} widths={[300, 500]} sizes="(min-width:640px) 180px, 100vw" class="absolute inset-0 size-full object-cover" />
-            </div>
-            <div class="flex flex-col justify-between p-6 sm:p-7">
-              <div class="flex justify-end"><span class="tbd">Hanya contoh · ganti dengan review asli</span></div>
-              <blockquote class="mt-4 text-[1.3rem] leading-snug tracking-[-0.03em] text-soft">
-                “Contoh testimoni: kutipan singkat dari klien pertama, dipakai dengan izin mereka.”
-              </blockquote>
-              <figcaption class="mt-5 text-sm text-muted">Nama depan · Tipe villa · {tm.area}</figcaption>
-            </div>
+      <div class="grid gap-3 sm:grid-rows-2">
+        {[
+          { img: 'villa-suite', area: 'Uluwatu', places: 'Pecatu, Bingin, Ungasan' },
+          { img: 'pool-lush', area: 'Canggu', places: 'Berawa, Pererenan, Batu Bolong, Echo Beach' },
+        ].map((z, i) => (
+          <figure class="relative min-h-60 overflow-hidden rounded-[var(--radius-card)]" data-reveal={i}>
+            <Image src={photo(z.img)} alt={alts[z.img] ?? ''} widths={[500, 900]} sizes="(min-width:1024px) 40vw, 100vw" class="absolute inset-0 size-full object-cover" />
+            <figcaption class="glass absolute inset-x-3 bottom-3 rounded-2xl px-4 py-3">
+              <span class="block font-medium text-deep">{z.area} crew</span>
+              <span class="block text-sm text-muted">{z.places}</span>
+            </figcaption>
           </figure>
         ))}
       </div>

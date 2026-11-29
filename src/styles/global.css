@@ -15,8 +15,6 @@
   --color-body: #3A5560;     /* body text */
   --color-muted: #557079;
   --color-soft: #6E8C96;     /* second tone in large headings */
-  --color-tbd: #FFF1CC;
-  --color-tbd-ink: #7A5200;
 
   --radius-card: 1.5rem;
   --tracking-display: -0.045em;
@@ -59,7 +57,6 @@
   /* Chips (Healix tags) */
   .chip { @apply inline-flex items-center gap-1.5 rounded-lg bg-mist px-2.5 py-1 text-[13px] font-medium text-deep; }
   .chip-white { @apply bg-white/80 backdrop-blur; }
-  .tbd { @apply inline-flex items-center rounded-md bg-tbd px-1.5 py-0.5 align-middle text-[11px] font-semibold uppercase tracking-wide text-tbd-ink; }
 
   /* Buttons: compact pills */
   .btn {

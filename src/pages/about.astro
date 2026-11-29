@@ -43,7 +43,6 @@ const standards = [
         <Image src={photo('staff')} alt={alts['staff']} widths={[600, 800]} sizes="(min-width:1024px) 55vw, 100vw" class="absolute inset-0 size-full object-cover" />
         <figcaption class="glass absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3">
           <span><span class="block font-medium text-deep">Our team</span><span class="text-sm text-muted">Uniformed, trained and checked</span></span>
-          <span class="tbd">Hanya contoh</span>
         </figcaption>
       </figure>
       <div class="card p-6 sm:p-10" data-reveal="1">
@@ -52,7 +51,6 @@ const standards = [
         <div class="mt-6 grid gap-4 text-[17px] text-body">
           <p>Many villa owners in Bali live abroad for part of the year. Keeping a pool clear, a garden green and a villa guest-ready usually means juggling several people and hoping the work gets done.</p>
           <p>We started Bali Property Care to make that simple: one team, one contact and a photo report after every visit, so you always know your property is looked after.</p>
-          <p class="rounded-xl bg-tbd/70 p-4 text-[15px] text-tbd-ink"><strong>Hanya contoh:</strong> tambahkan 1–2 paragraf singkat tentang siapa di balik Bali Property Care dan kenapa memulainya. Buat personal dan jujur.</p>
         </div>
       </div>
     </div>
@@ -89,10 +87,8 @@ const standards = [
         <figure class="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-card)]" data-reveal={i}>
           <Image src={photo(m.photo)} alt={alts[m.photo] ?? ''} widths={[300, 500]} sizes="(min-width:768px) 25vw, 50vw" class="absolute inset-0 size-full object-cover" />
           <figcaption class="glass absolute inset-x-2 bottom-2 rounded-2xl px-3 py-2.5 sm:inset-x-3 sm:bottom-3 sm:px-4 sm:py-3">
-            <span class="block font-medium text-deep">Nama depan</span>
-            <span class="block text-sm text-muted">{m.role}</span>
+            <span class="block font-medium text-deep">{m.role}</span>
           </figcaption>
-          <span class="tbd absolute top-3 left-3">Hanya contoh</span>
         </figure>
       ))}
     </div>
