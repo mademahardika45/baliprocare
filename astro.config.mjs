@@ -28,6 +28,8 @@ export default defineConfig({
       WHATSAPP_NUMBER: envField.string({ context: 'client', access: 'public', default: '62818469579' }),
       INSTAGRAM_URL: envField.string({ context: 'client', access: 'public', default: 'https://www.instagram.com/balipropertycare_/' }),
       CONTACT_EMAIL: envField.string({ context: 'client', access: 'public', default: 'contact@balicare.pro' }),
+      // Google Tag Manager container (GA4 is configured inside GTM). The ID is public, not a secret.
+      GTM_ID: envField.string({ context: 'client', access: 'public', default: 'GTM-K89BLQ9N' }),
       GA4_ID: envField.string({ context: 'client', access: 'public', optional: true }),
       META_PIXEL_ID: envField.string({ context: 'client', access: 'public', optional: true }),
       SHOW_CLIENT_LOGIN: envField.boolean({ context: 'client', access: 'public', default: false }),

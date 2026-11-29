@@ -35,7 +35,8 @@ const business = {
   sameAs: [site.instagramUrl],
 };
 const ld = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
-const tracking = { ga4: site.ga4Id, pixel: site.metaPixelId };
+// With GTM, GA4 is set up inside the container, so the direct GA4 tag is skipped (no double counting).
+const tracking = { gtm: site.gtmId, ga4: site.gtmId ? null : site.ga4Id, pixel: site.metaPixelId };
 ---
 <!doctype html>
 <html lang={Astro.currentLocale ?? 'en'}>
@@ -78,7 +79,7 @@ const tracking = { ga4: site.ga4Id, pixel: site.metaPixelId };
     <WhatsAppFloat />
 
     <!-- Cookie notice: only shown when tracking IDs are configured -->
-    {(tracking.ga4 || tracking.pixel) && (
+    {(tracking.gtm || tracking.ga4 || tracking.pixel) && (
       <div id="consent" hidden class="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-2xl glass p-4 sm:bottom-5 sm:p-5">
         <p class="text-sm text-deep">We use cookies to measure visits and improve our ads. <a href="/privacy" class="underline underline-offset-2">Privacy Policy</a></p>
         <div class="mt-3 flex gap-2">
@@ -89,7 +90,7 @@ const tracking = { ga4: site.ga4Id, pixel: site.metaPixelId };
     )}
 
     <script is:inline define:vars={{ tracking }}>
-      // Tracking: events go to dataLayer always; GA4 / Meta Pixel load only after consent.
+      // Tracking: events go to dataLayer always; GTM / GA4 / Meta Pixel load only after consent.
       window.dataLayer = window.dataLayer || [];
       window.bpcTrack = function (event, params) {
         params = Object.assign({ page: location.pathname }, params || {});
@@ -98,6 +99,11 @@ const tracking = { ga4: site.ga4Id, pixel: site.metaPixelId };
         if (window.fbq) window.fbq('trackCustom', event, params);
       };
       function loadTracking() {
+        if (tracking.gtm) {
+          window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+          var g = document.createElement('script'); g.async = true;
+          g.src = 'https://www.googletagmanager.com/gtm.js?id=' + tracking.gtm; document.head.appendChild(g);
+        }
         if (tracking.ga4) {
           var s = document.createElement('script'); s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=' + tracking.ga4; document.head.appendChild(s);
