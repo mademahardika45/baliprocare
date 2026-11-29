@@ -35,18 +35,21 @@ const why = [
 ];
 ---
 <Layout
-  title="Villa care in Uluwatu & Canggu"
-  description="Housekeeping, pool care, garden and general maintenance for villas, homes and businesses in Uluwatu and Canggu. Photo report after every visit."
+  title="Villa Care in Uluwatu & Canggu, Bali"
+  description="Villa housekeeping, pool care, garden and maintenance in Uluwatu & Canggu. Photo report after every visit. Get a free quote in 90 seconds."
 >
   <!-- 1. Hero -->
   <section class="relative isolate overflow-hidden">
     <div class="absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_50%_110%,#CDE8E5_0%,transparent_70%),radial-gradient(40rem_24rem_at_100%_0%,rgba(122,178,178,.22),transparent_70%)]"></div>
     <div class="wrap pt-12 pb-14 text-center md:pt-24 md:pb-20">
       <h1 class="display-hero mx-auto animate-rise [animation-delay:80ms]">
-        <span class="block">Your <HeroSlides names={heroSlides} /> property</span>
+        <span class="block">Your <HeroSlides names={heroSlides} /> property</span>{' '}
         <span class="tone2 block">in good <HeroSlides names={heroPeople} offset={1400} width="1.6em" widthDesktop="2em" /> hands.</span>
       </h1>
-      <div class="mt-10 flex animate-rise flex-col justify-center gap-2.5 [animation-delay:200ms] sm:flex-row md:mt-12">
+      <p class="mx-auto mt-6 max-w-2xl animate-rise text-base leading-relaxed text-muted [animation-delay:140ms] md:mt-8 md:text-lg">
+        Bali Property Care looks after villas, homes and small businesses in Uluwatu and Canggu, Bali. Our vetted local crews handle housekeeping, pool care, garden maintenance and repairs, and send a photo report after every visit. Packages start from Rp 2,000,000 per month for a 1–2 bedroom villa.
+      </p>
+      <div class="mt-8 flex animate-rise flex-col justify-center gap-2.5 [animation-delay:200ms] sm:flex-row md:mt-10">
         <a href="/quote" class="btn btn-dark btn-lg" data-track="quote_cta" data-label="hero">Start in 90 Seconds <Icon name="arrow" class="arrow" /></a>
         <a href={waLink()} target="_blank" rel="noopener" class="btn btn-line btn-lg" data-track="whatsapp_click" data-label="hero"><Icon name="chat" />Chat on WhatsApp</a>
       </div>

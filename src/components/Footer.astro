@@ -42,15 +42,15 @@ const link = 'text-ice/90 transition hover:text-white';
   <!-- Columns -->
   <div class="wrap relative grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 py-12 md:grid-cols-4">
     <div>
-      <h2 class={head}>{t.nav.services}</h2>
+      <p class={head}>{t.nav.services}</p>
       <ul class="grid gap-2.5">{services.map(([href, label]) => <li><a href={href} class={link}>{label}</a></li>)}</ul>
     </div>
     <div>
-      <h2 class={head}>Company</h2>
+      <p class={head}>Company</p>
       <ul class="grid gap-2.5">{company.map(([href, label]) => <li><a href={href} class={link}>{label}</a></li>)}</ul>
     </div>
     <div class="col-span-2 sm:col-span-1">
-      <h2 class={head}>{t.footer.contact}</h2>
+      <p class={head}>{t.footer.contact}</p>
       <ul class="grid gap-3">
         <li><a href={waLink()} target="_blank" rel="noopener" class:list={[link, 'inline-flex items-center gap-2']} data-track="whatsapp_click" data-label="footer"><Icon name="chat" class="size-4 shrink-0" />{site.whatsappDisplay}</a></li>
         <li><a href={`mailto:${site.email}`} class:list={[link, 'inline-flex items-center gap-2']}><Icon name="mail" class="size-4 shrink-0" />{site.email}</a></li>
@@ -58,11 +58,11 @@ const link = 'text-ice/90 transition hover:text-white';
       </ul>
     </div>
     <div class="col-span-2 sm:col-span-1">
-      <h2 class={head}>{t.footer.hours}</h2>
+      <p class={head}>{t.footer.hours}</p>
       <p class="text-ice">{site.hours}</p>
       <p class="text-sm text-mist/60">{site.timezone}</p>
       <p class="mt-1 text-sm text-mist/60">{t.footer.reply}</p>
-      <h2 class:list={[head, 'mt-6 mb-2']}>{t.footer.areas}</h2>
+      <p class:list={[head, 'mt-6 mb-2']}>{t.footer.areas}</p>
       <p class="text-ice">Uluwatu <span class="text-mist/40">·</span> Canggu</p>
     </div>
   </div>
