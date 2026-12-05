@@ -1,13 +1,10 @@
 ---
 import Icon from './Icon.astro';
+import { useT } from '../i18n';
 interface Props { detailed?: boolean }
 const { detailed = false } = Astro.props;
-const steps = [
-  { icon: 'clipboard', title: 'Tell us about your property', text: 'Send the short quote form or message us on WhatsApp.', more: 'Location, bedrooms, pool, garden and the services you need. Photos help us price faster.' },
-  { icon: 'pin', title: 'We visit and agree a plan', text: 'A short property visit, then a clear plan and price.', more: 'We walk the property with you or your manager, agree the schedule and confirm the final price.' },
-  { icon: 'users', title: 'Your team starts', text: 'The same crew, the same standard, every visit.', more: 'Your crew works from our checklists. If someone is sick, a backup is sent.' },
-  { icon: 'camera', title: 'You receive a photo report', text: 'Before and after photos on WhatsApp after each visit.', more: 'A short note flags anything that needs attention, so there are no surprises.' },
-];
+const icons = ['clipboard', 'pin', 'users', 'camera'];
+const steps = useT(Astro.currentLocale).steps.map((s, i) => ({ ...s, icon: icons[i] }));
 ---
 <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
   {steps.map((s, i) => (

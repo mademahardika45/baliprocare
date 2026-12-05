@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import JobsList from '../components/JobsList.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Icon from '../components/Icon.astro';
+import { getServices } from '../lib/content';
+import { getLang, useT, pick, localePath } from '../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
+const L = (p: string) => localePath(lang, p);
+const services = await getServices(lang);
+const c = pick(lang, {
+  en: {
+    title: 'Villa Care Services in Uluwatu & Canggu',
+    description: "Housekeeping, pool care, garden and maintenance for Bali villas, as monthly packages or one-off jobs. See what's included and get a quote.",
+    eyebrow: 'Services', h1: 'Everything your villa needs.', tone: 'One team.', cta: 'Plan My Villa Care',
+    text: 'Four services, sold as monthly packages or one-off jobs. One English-speaking contact for all of them.',
+    packages: 'See packages',
+    customTitle: 'Custom requests welcome.', customText: "Every property is different. Tell us what you need and we'll build the plan around it.", customCta: 'Ask for a custom plan',
+    odEyebrow: 'On-demand', odTitle: 'Single visits', odTone: 'and one-off jobs.', odText: 'No monthly commitment. Book a deep clean before guests arrive, rescue a green pool or bring an overgrown garden back.',
+  },
+  id: {
+    title: 'Layanan Perawatan Villa di Uluwatu & Canggu',
+    description: 'Housekeeping, perawatan kolam, taman dan pemeliharaan villa di Bali, sebagai paket bulanan atau pekerjaan sekali jalan. Lihat isi layanan dan minta penawaran.',
+    eyebrow: 'Layanan', h1: 'Semua yang dibutuhkan villa Anda.', tone: 'Satu tim.', cta: 'Rencanakan Perawatan Villa Saya',
+    text: 'Empat layanan, tersedia sebagai paket bulanan atau pekerjaan sekali jalan. Satu kontak berbahasa Inggris untuk semuanya.',
+    packages: 'Lihat paket',
+    customTitle: 'Permintaan khusus kami sambut.', customText: 'Setiap properti berbeda. Ceritakan kebutuhan Anda dan kami susun rencananya.', customCta: 'Minta paket khusus',
+    odEyebrow: 'Sesuai permintaan', odTitle: 'Kunjungan tunggal', odTone: 'dan pekerjaan sekali jalan.', odText: 'Tanpa komitmen bulanan. Pesan pembersihan menyeluruh sebelum tamu tiba, selamatkan kolam yang menghijau, atau pulihkan taman yang tak terurus.',
+  },
+  ru: {
+    title: 'Услуги по уходу за виллами в Улувату и Чангу',
+    description: 'Уборка, уход за бассейном и садом, обслуживание вилл на Бали: ежемесячные пакеты или разовые работы. Узнайте, что входит, и запросите расчёт.',
+    eyebrow: 'Услуги', h1: 'Всё, что нужно вашей вилле.', tone: 'Одна команда.', cta: 'Спланировать уход за виллой',
+    text: 'Четыре услуги: ежемесячные пакеты или разовые работы. Один контакт на английском по всем вопросам.',
+    packages: 'Смотреть пакеты',
+    customTitle: 'Индивидуальные запросы приветствуются.', customText: 'Все объекты разные. Расскажите, что нужно, и мы составим план под вас.', customCta: 'Запросить индивидуальный план',
+    odEyebrow: 'По запросу', odTitle: 'Разовые визиты', odTone: 'и отдельные работы.', odText: 'Без ежемесячных обязательств. Закажите генеральную уборку перед приездом гостей, верните к жизни позеленевший бассейн или приведите в порядок заросший сад.',
+  },
+});
+---
+<Layout title={c.title} description={c.description}>
+  <PageHero
+    eyebrow={c.eyebrow}
+    title={c.h1}
+    tone2={c.tone}
+    ctaLabel={c.cta}
+    text={c.text}
+    crumbs={[{ href: '/services', label: c.eyebrow }]}
+  >
+    <a slot="extra" href={L('/packages')} class="btn btn-line">{c.packages}</a>
+  </PageHero>
+
+  <section class="wrap pb-20 md:pb-28">
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((s, i) => <ServiceCard service={s} delay={i} />)}
+    </div>
+  </section>
+
+  <section class="wrap pb-20 md:pb-28">
+    <div class="card-pastel flex flex-col gap-6 rounded-[var(--radius-card)] p-6 sm:p-10 md:flex-row md:items-center md:justify-between" data-reveal>
+      <div class="flex items-start gap-4">
+        <span class="grid size-12 shrink-0 place-items-center rounded-full glass text-sea-deep"><Icon name="sparkle" /></span>
+        <div>
+          <h2 class="text-2xl tracking-[-0.035em] sm:text-3xl">{c.customTitle}</h2>
+          <p class="mt-2 max-w-xl text-body">{c.customText}</p>
+        </div>
+      </div>
+      <a href={L('/quote?package=custom')} class="btn btn-dark btn-lg shrink-0" data-track="quote_cta" data-label="custom">{c.customCta} <Icon name="arrow" class="arrow" /></a>
+    </div>
+  </section>
+
+  <section class="wrap pb-10">
+    <SectionHead eyebrow={c.odEyebrow} title={c.odTitle} tone2={c.odTone} align="split">
+      {c.odText}
+    </SectionHead>
+    <JobsList />
+  </section>
+
+  <CtaBanner />
+</Layout>

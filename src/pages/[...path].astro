@@ -1,0 +1,58 @@
+---
+// One route table for every page in every language. English lives at /, Indonesian at /id/, Russian at /ru/.
+// The page copy lives in src/views/*.astro (each view reads Astro.currentLocale).
+import { getCollection } from 'astro:content';
+import { locales, defaultLocale } from '../i18n';
+import Home from '../views/Home.astro';
+import Services from '../views/Services.astro';
+import ServiceDetail from '../views/ServiceDetail.astro';
+import Packages from '../views/Packages.astro';
+import HowItWorks from '../views/HowItWorks.astro';
+import Areas from '../views/Areas.astro';
+import About from '../views/About.astro';
+import Faq from '../views/Faq.astro';
+import Contact from '../views/Contact.astro';
+import Quote from '../views/Quote.astro';
+import ThankYou from '../views/ThankYou.astro';
+import Privacy from '../views/Privacy.astro';
+import Terms from '../views/Terms.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  const pages: { route: string; view: string; slug?: string }[] = [
+    { route: '', view: 'home' },
+    { route: 'services', view: 'services' },
+    ...services.map((s) => ({ route: `services/${s.id}`, view: 'service', slug: s.id })),
+    { route: 'packages', view: 'packages' },
+    { route: 'how-it-works', view: 'how' },
+    { route: 'areas', view: 'areas' },
+    { route: 'about', view: 'about' },
+    { route: 'faq', view: 'faq' },
+    { route: 'contact', view: 'contact' },
+    { route: 'quote', view: 'quote' },
+    { route: 'quote/thank-you', view: 'thanks' },
+    { route: 'privacy', view: 'privacy' },
+    { route: 'terms', view: 'terms' },
+  ];
+  return locales.flatMap((l) =>
+    pages.map((p) => {
+      const path = [l === defaultLocale ? '' : l, p.route].filter(Boolean).join('/');
+      return { params: { path: path || undefined }, props: { view: p.view, slug: p.slug } };
+    }),
+  );
+}
+const { view, slug } = Astro.props;
+---
+{view === 'home' && <Home />}
+{view === 'services' && <Services />}
+{view === 'service' && <ServiceDetail slug={slug!} />}
+{view === 'packages' && <Packages />}
+{view === 'how' && <HowItWorks />}
+{view === 'areas' && <Areas />}
+{view === 'about' && <About />}
+{view === 'faq' && <Faq />}
+{view === 'contact' && <Contact />}
+{view === 'quote' && <Quote />}
+{view === 'thanks' && <ThankYou />}
+{view === 'privacy' && <Privacy />}
+{view === 'terms' && <Terms />}

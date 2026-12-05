@@ -3,18 +3,22 @@ import * as O from '../../lib/quote-options';
 import { newId, saveRecord, saveUploads, queueNotification } from '../../lib/leads';
 import { site } from '../../config';
 import { originAllowed, forbidden } from '../../lib/origin';
+import { getLang, localePath } from '../../i18n';
+import { msgs } from '../../i18n/messages';
 
 export const prerender = false;
 
-const THANK_YOU = '/quote/thank-you';
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const inList = (list: O.Option[], v: string) => list.some((o) => o.value === v);
 
 export const POST: APIRoute = async ({ request, redirect }) => {
   const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');
-  const done = () => (wantsJson ? Response.json({ ok: true, redirect: THANK_YOU }) : redirect(THANK_YOU, 303));
+  // The language of the page the form was sent from (hidden field); decides messages and where we redirect.
+  let lang = getLang('en');
+  const THANK_YOU = () => localePath(lang, '/quote/thank-you');
+  const done = () => (wantsJson ? Response.json({ ok: true, redirect: THANK_YOU() }) : redirect(THANK_YOU(), 303));
   const fail = (status: number, error: string, errors: Record<string, string> = {}) =>
-    wantsJson ? Response.json({ ok: false, error, errors }, { status }) : redirect('/quote?error=1', 303);
+    wantsJson ? Response.json({ ok: false, error, errors }, { status }) : redirect(localePath(lang, '/quote?error=1'), 303);
 
   if (!originAllowed(request)) return forbidden(wantsJson);
 
@@ -22,9 +26,11 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   try {
     form = await request.formData();
   } catch {
-    return fail(400, 'The form could not be read. Please try again.');
+    return fail(400, msgs('en').unreadable);
   }
   const get = (k: string) => String(form.get(k) ?? '').trim();
+  lang = getLang(get('lang'));
+  const m = msgs(lang);
 
   // Spam protection: hidden honeypot field and a minimum fill time. Bots get a fake success.
   const started = Number(get('started'));
@@ -51,29 +57,29 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   };
 
   const errors: Record<string, string> = {};
-  if (lead.name.length < 2) errors.name = 'Please enter your full name.';
-  if (lead.whatsapp.replace(/\D/g, '').length < 8) errors.whatsapp = 'Please enter your WhatsApp number with country code.';
-  if (!isEmail(lead.email)) errors.email = 'Please enter a valid email address.';
-  if (!inList(O.locations, lead.location)) errors.location = 'Please choose a location.';
-  if (lead.location === 'other' && !lead.location_other) errors.location_other = 'Please type your area.';
-  if (!inList(O.propertyTypes, lead.property_type)) errors.property_type = 'Please choose a property type.';
-  if (!inList(O.bedrooms, lead.bedrooms)) errors.bedrooms = 'Please choose the number of bedrooms.';
-  if (!inList(O.pool, lead.pool)) errors.pool = 'Please tell us if there is a pool.';
-  if (lead.garden_size && !inList(O.gardenSizes, lead.garden_size)) errors.garden_size = 'Please choose a garden size.';
-  if (!lead.services.length) errors.services = 'Please choose at least one service.';
-  if (lead.package && !inList(O.packages, lead.package)) errors.package = 'Please choose a package.';
-  if (!inList(O.residency, lead.residency)) errors.residency = 'Please choose an option.';
-  if (lead.frequency && !inList(O.frequency, lead.frequency)) errors.frequency = 'Please choose an option.';
-  if (lead.start_date && !/^\d{4}-\d{2}-\d{2}$/.test(lead.start_date)) errors.start_date = 'Please choose a valid date.';
-  if (lead.heard_from && !inList(O.heardFrom, lead.heard_from)) errors.heard_from = 'Please choose an option.';
-  if (!lead.consent) errors.consent = 'Please agree so we can contact you about your inquiry.';
+  if (lead.name.length < 2) errors.name = m.name;
+  if (lead.whatsapp.replace(/\D/g, '').length < 8) errors.whatsapp = m.whatsapp;
+  if (!isEmail(lead.email)) errors.email = m.email;
+  if (!inList(O.locations, lead.location)) errors.location = m.location;
+  if (lead.location === 'other' && !lead.location_other) errors.location_other = m.location_other;
+  if (!inList(O.propertyTypes, lead.property_type)) errors.property_type = m.property_type;
+  if (!inList(O.bedrooms, lead.bedrooms)) errors.bedrooms = m.bedrooms;
+  if (!inList(O.pool, lead.pool)) errors.pool = m.pool;
+  if (lead.garden_size && !inList(O.gardenSizes, lead.garden_size)) errors.garden_size = m.garden_size;
+  if (!lead.services.length) errors.services = m.services;
+  if (lead.package && !inList(O.packages, lead.package)) errors.package = m.package;
+  if (!inList(O.residency, lead.residency)) errors.residency = m.residency;
+  if (lead.frequency && !inList(O.frequency, lead.frequency)) errors.frequency = m.frequency;
+  if (lead.start_date && !/^\d{4}-\d{2}-\d{2}$/.test(lead.start_date)) errors.start_date = m.start_date;
+  if (lead.heard_from && !inList(O.heardFrom, lead.heard_from)) errors.heard_from = m.heard_from;
+  if (!lead.consent) errors.consent = m.consent;
 
   const files = form.getAll('photos').filter((f): f is File => f instanceof File && f.size > 0);
-  if (files.length > O.MAX_PHOTOS) errors.photos = `Please upload up to ${O.MAX_PHOTOS} photos.`;
-  else if (files.some((f) => !f.type.startsWith('image/'))) errors.photos = 'Photos must be image files.';
-  else if (files.some((f) => f.size > O.MAX_PHOTO_BYTES)) errors.photos = 'Each photo must be under 10 MB.';
+  if (files.length > O.MAX_PHOTOS) errors.photos = m.photosMax.replace('{n}', String(O.MAX_PHOTOS));
+  else if (files.some((f) => !f.type.startsWith('image/'))) errors.photos = m.photosType;
+  else if (files.some((f) => f.size > O.MAX_PHOTO_BYTES)) errors.photos = m.photosSize;
 
-  if (Object.keys(errors).length) return fail(422, 'Please check the highlighted fields.', errors);
+  if (Object.keys(errors).length) return fail(422, m.fixFields, errors);
 
   const id = newId('Q');
   const createdAt = new Date().toISOString();
@@ -107,6 +113,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
 
     const summary = [
       `New quote request ${id}`,
+      `Language: ${lang}`,
       `Name: ${lead.name}`,
       `WhatsApp: ${lead.whatsapp}`,
       `Email: ${lead.email}`,
@@ -130,7 +137,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     );
   } catch (err) {
     console.error('[quote] failed to save lead', err);
-    return fail(500, 'Something went wrong on our side. Please message us on WhatsApp.');
+    return fail(500, m.serverQuote);
   }
 
   return done();

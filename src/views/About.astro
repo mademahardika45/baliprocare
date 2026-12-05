@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import TrustBlocks from '../components/TrustBlocks.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Icon from '../components/Icon.astro';
+import { photo, altsFor } from '../lib/photos';
+import { getLang, pick } from '../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const alts = altsFor(lang);
+const c = pick(lang, {
+  en: {
+    title: 'About Us: Villa Care Team in Bali',
+    description: 'Meet the team behind Bali Property Care: vetted local crews looking after villas and homes in Uluwatu and Canggu. Talk to us on WhatsApp.',
+    eyebrow: 'About', h1: 'Peace of mind,', tone: 'knowing your property is in good hands.', cta: 'Talk About My Villa',
+    text: 'Our mission is simple: to give you peace of mind, knowing your property is in good hands.',
+    teamCap: 'Our team', teamSub: 'Uniformed, trained and checked',
+    storyEyebrow: 'Our story', storyTitle: 'Why Bali Property Care exists',
+    story: [
+      'Many villa owners in Bali live abroad for part of the year. Keeping a pool clear, a garden green and a villa guest-ready usually means juggling several people and hoping the work gets done.',
+      'We started Bali Property Care to make that simple: one team, one contact and a photo report after every visit, so you always know your property is looked after.',
+    ],
+    stChip: 'Our standards', stTitle: 'The same standard,', stTone: 'every visit.',
+    standards: ['Trained staff', 'Checklists on every visit', 'Uniformed team', 'Photo reports', 'Supervisor spot checks'],
+    trEyebrow: 'Trust', trTitle: 'Can you rely on us?', trTone: "Here's how we earn it.",
+    tmEyebrow: 'Team', tmTitle: 'The people', tmTone: 'looking after your villa.', tmText: 'The same crew visits your villa every time.',
+    roles: ['Housekeeping', 'Pool care', 'Garden care', 'Maintenance'],
+  },
+  id: {
+    title: 'Tentang Kami: Tim Perawatan Villa di Bali',
+    description: 'Kenali tim di balik Bali Property Care: tim lokal terseleksi yang merawat villa dan rumah di Uluwatu dan Canggu. Hubungi kami lewat WhatsApp.',
+    eyebrow: 'Tentang', h1: 'Ketenangan pikiran,', tone: 'karena properti Anda di tangan yang tepat.', cta: 'Bicara Soal Villa Saya',
+    text: 'Misi kami sederhana: memberi Anda ketenangan pikiran, karena properti Anda ada di tangan yang tepat.',
+    teamCap: 'Tim kami', teamSub: 'Berseragam, terlatih, dan diperiksa',
+    storyEyebrow: 'Cerita kami', storyTitle: 'Mengapa Bali Property Care ada',
+    story: [
+      'Banyak pemilik villa di Bali tinggal di luar negeri selama sebagian tahun. Menjaga kolam tetap jernih, taman tetap hijau, dan villa siap menyambut tamu biasanya berarti mengatur banyak orang sambil berharap pekerjaan beres.',
+      'Kami memulai Bali Property Care untuk menyederhanakannya: satu tim, satu kontak, dan laporan foto setelah setiap kunjungan, sehingga Anda selalu tahu properti Anda terurus.',
+    ],
+    stChip: 'Standar kami', stTitle: 'Standar yang sama,', stTone: 'di setiap kunjungan.',
+    standards: ['Staf terlatih', 'Daftar periksa di setiap kunjungan', 'Tim berseragam', 'Laporan foto', 'Pemeriksaan acak oleh supervisor'],
+    trEyebrow: 'Kepercayaan', trTitle: 'Bisakah Anda mengandalkan kami?', trTone: 'Begini cara kami meraihnya.',
+    tmEyebrow: 'Tim', tmTitle: 'Orang-orang', tmTone: 'yang merawat villa Anda.', tmText: 'Tim yang sama mengunjungi villa Anda setiap kali.',
+    roles: ['Housekeeping', 'Perawatan kolam', 'Perawatan taman', 'Pemeliharaan'],
+  },
+  ru: {
+    title: 'О нас: команда по уходу за виллами на Бали',
+    description: 'Познакомьтесь с командой Bali Property Care: проверенные местные бригады заботятся о виллах и домах в Улувату и Чангу. Напишите нам в WhatsApp.',
+    eyebrow: 'О нас', h1: 'Спокойствие:', tone: 'ваш объект в надёжных руках.', cta: 'Обсудить мою виллу',
+    text: 'Наша миссия проста: подарить вам спокойствие, зная, что ваша недвижимость в надёжных руках.',
+    teamCap: 'Наша команда', teamSub: 'В форме, обучены и проверены',
+    storyEyebrow: 'Наша история', storyTitle: 'Зачем появилась Bali Property Care',
+    story: [
+      'Многие владельцы вилл на Бали часть года живут за границей. Чтобы бассейн оставался чистым, сад зелёным, а вилла готовой к гостям, обычно приходится координировать нескольких людей и надеяться, что всё будет сделано.',
+      'Мы создали Bali Property Care, чтобы всё стало проще: одна команда, один контакт и фотоотчёт после каждого визита, чтобы вы всегда знали, что за вашим объектом присматривают.',
+    ],
+    stChip: 'Наши стандарты', stTitle: 'Один стандарт', stTone: 'на каждом визите.',
+    standards: ['Обученный персонал', 'Чек-листы на каждом визите', 'Команда в форме', 'Фотоотчёты', 'Выборочные проверки супервайзера'],
+    trEyebrow: 'Доверие', trTitle: 'Можно ли на нас положиться?', trTone: 'Вот как мы это заслуживаем.',
+    tmEyebrow: 'Команда', tmTitle: 'Люди, которые', tmTone: 'заботятся о вашей вилле.', tmText: 'На ваш объект каждый раз приезжает одна и та же бригада.',
+    roles: ['Уборка', 'Уход за бассейном', 'Уход за садом', 'Обслуживание'],
+  },
+});
+const teamPhotos = ['housekeeper-curtains', 'pool-cleaning', 'garden-watering', 'door-repair'];
+const standardIcons = ['shield', 'clipboard', 'user', 'camera', 'sparkle'];
+---
+<Layout title={c.title} description={c.description}>
+  <PageHero
+    eyebrow={c.eyebrow}
+    title={c.h1}
+    tone2={c.tone}
+    ctaLabel={c.cta}
+    text={c.text}
+    crumbs={[{ href: '/about', label: c.eyebrow }]}
+  />
+
+  <!-- Story -->
+  <section class="wrap pb-20 md:pb-28">
+    <div class="grid gap-3 lg:grid-cols-[1.35fr_1fr]">
+      <figure class="relative min-h-[420px] overflow-hidden rounded-[var(--radius-card)]" data-reveal>
+        <Image src={photo('staff')} alt={alts['staff']} widths={[600, 800]} sizes="(min-width:1024px) 55vw, 100vw" class="absolute inset-0 size-full object-cover" />
+        <figcaption class="glass absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3">
+          <span><span class="block font-medium text-deep">{c.teamCap}</span><span class="text-sm text-muted">{c.teamSub}</span></span>
+        </figcaption>
+      </figure>
+      <div class="card p-6 sm:p-10" data-reveal="1">
+        <p class="eyebrow">{c.storyEyebrow}</p>
+        <h2 class="mt-2 text-[2.2rem] leading-tight tracking-[-0.045em]">{c.storyTitle}</h2>
+        <div class="mt-6 grid gap-4 text-[17px] text-body">
+          {c.story.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Standards -->
+  <section class="wrap pb-20 md:pb-28">
+    <div class="relative isolate overflow-hidden rounded-[var(--radius-card)] bg-deep p-6 sm:p-10" data-reveal>
+      <Image src={photo('housekeeper-linen')} alt="" widths={[600, 1000]} sizes="100vw" class="absolute inset-0 -z-20 size-full object-cover opacity-30" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-deep via-deep/85 to-deep/50"></div>
+      <span class="chip chip-white">{c.stChip}</span>
+      <h2 class="title mt-6 max-w-2xl text-ice">{c.stTitle} <span class="text-mist/70">{c.stTone}</span></h2>
+      <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {c.standards.map((text, i) => (
+          <li class="glass-dark flex items-center gap-3 rounded-2xl p-4 text-[15px] text-white"><Icon name={standardIcons[i]} class="size-5 shrink-0 text-mist" />{text}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="wrap pb-20 md:pb-28">
+    <SectionHead eyebrow={c.trEyebrow} title={c.trTitle} tone2={c.trTone} />
+    <TrustBlocks />
+  </section>
+
+  <!-- Team -->
+  <section class="wrap pb-6">
+    <SectionHead eyebrow={c.tmEyebrow} title={c.tmTitle} tone2={c.tmTone} align="split">
+      {c.tmText}
+    </SectionHead>
+    <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {teamPhotos.map((p, i) => (
+        <figure class="relative aspect-[3/4] overflow-hidden rounded-[var(--radius-card)]" data-reveal={i}>
+          <Image src={photo(p)} alt={alts[p] ?? ''} widths={[300, 500]} sizes="(min-width:768px) 25vw, 50vw" class="absolute inset-0 size-full object-cover" />
+          <figcaption class="glass absolute inset-x-2 bottom-2 rounded-2xl px-3 py-2.5 sm:inset-x-3 sm:bottom-3 sm:px-4 sm:py-3">
+            <span class="block font-medium text-deep">{c.roles[i]}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <CtaBanner image="bedroom-view" />
+</Layout>

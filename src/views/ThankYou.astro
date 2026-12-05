@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { waLink } from '../config';
+import { getLang, useT, pick, localePath } from '../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
+const c = pick(lang, {
+  en: { title: 'Thank you', description: "We've received your quote request.", h1: 'Thank you,', tone: "we've received your request.",
+    text: "We'll reply on WhatsApp within 24 hours. A copy of your answers is on its way to your email.", urgent: 'Urgent? Chat on WhatsApp', home: 'Back to home' },
+  id: { title: 'Terima kasih', description: 'Kami telah menerima permintaan penawaran Anda.', h1: 'Terima kasih,', tone: 'permintaan Anda sudah kami terima.',
+    text: 'Kami akan membalas lewat WhatsApp dalam 24 jam. Salinan jawaban Anda sedang dikirim ke email Anda.', urgent: 'Mendesak? Chat lewat WhatsApp', home: 'Kembali ke beranda' },
+  ru: { title: 'Спасибо', description: 'Мы получили ваш запрос на расчёт.', h1: 'Спасибо,', tone: 'мы получили ваш запрос.',
+    text: 'Ответим в WhatsApp в течение 24 часов. Копия ваших ответов отправляется на ваш email.', urgent: 'Срочно? Напишите в WhatsApp', home: 'На главную' },
+});
+---
+<Layout title={c.title} description={c.description} noindex alternates={false}>
+  <section class="wrap py-20 md:py-32">
+    <div class="card-pastel mx-auto max-w-3xl rounded-[var(--radius-card)] p-8 text-center sm:p-14">
+      <span class="mx-auto grid size-16 place-items-center rounded-full glass text-sea-deep"><Icon name="check" class="size-7" /></span>
+      <h1 class="title mt-8">{c.h1} <span class="tone2">{c.tone}</span></h1>
+      <p class="lead mx-auto mt-5 max-w-md">{c.text}</p>
+      <div class="mt-8 flex flex-col justify-center gap-2.5 sm:flex-row">
+        <a href={waLink(t.waMessageUrgent, lang)} target="_blank" rel="noopener" class="btn btn-dark btn-lg" data-track="whatsapp_click" data-label="thank-you"><Icon name="chat" />{c.urgent}</a>
+        <a href={localePath(lang, '/')} class="btn btn-line btn-lg">{c.home}</a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -73,3 +73,12 @@ export const alts: Record<string, string> = {
   'bedroom-view': 'Villa bed facing a window with palm trees',
   'bedroom-garden': 'Villa bedroom opening onto a garden',
 };
+
+import altsTranslated from '../content/i18n/alts.json';
+import { getLang } from '../i18n';
+
+/** Alt texts in the visitor's language (English is the fallback). */
+export function altsFor(lang?: string | null): Record<string, string> {
+  const l = getLang(lang);
+  return l === 'en' ? alts : { ...alts, ...(altsTranslated as Record<string, Record<string, string>>)[l] };
+}

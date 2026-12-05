@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config';
+import { getLang, useT, pick, localePath } from '../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
+const c = pick(lang, {
+  en: {
+    title: 'Terms of Service', description: 'The terms for using the Bali Property Care website and requesting a quote.',
+    h1: 'About this website', p1: `This website is run by ${site.name} to describe our property care services in Bali and to receive quote requests. Using the site does not create a contract for services.`,
+    h2: 'Prices', p2: 'Prices on this website are starting prices in Indonesian Rupiah. USD amounts are for reference only. Your final price depends on your property size, garden size and schedule, and is confirmed in writing after a property survey.',
+    h3: 'Quotes and services', p3: 'A quote request is not a booking. Services start only after we agree a plan and price with you in a written service agreement, which sets out the schedule, payment terms, key handling and cancellation.',
+    h4: 'Your information', p4a: 'How we use the information you send us is explained in our', p4b: 'Privacy Policy',
+    h5: 'Content', p5: `Text, photos and the ${site.name} name and logo belong to us or are used with permission. Please don't copy them without asking.`,
+    h6: 'Contact', p6: 'Questions about these terms? Message us on WhatsApp at', note: '',
+  },
+  id: {
+    title: 'Ketentuan Layanan', description: 'Ketentuan penggunaan situs Bali Property Care dan permintaan penawaran.',
+    h1: 'Tentang situs ini', p1: `Situs ini dikelola oleh ${site.name} untuk menjelaskan layanan perawatan properti kami di Bali dan menerima permintaan penawaran. Menggunakan situs ini tidak menimbulkan kontrak layanan.`,
+    h2: 'Harga', p2: 'Harga di situs ini adalah harga mulai dari dalam Rupiah Indonesia. Nominal USD hanya sebagai acuan. Harga akhir Anda bergantung pada ukuran properti, ukuran taman, dan jadwal, serta dikonfirmasi secara tertulis setelah survei properti.',
+    h3: 'Penawaran dan layanan', p3: 'Permintaan penawaran bukan pemesanan. Layanan baru dimulai setelah kami menyepakati rencana dan harga dengan Anda dalam perjanjian layanan tertulis, yang mengatur jadwal, ketentuan pembayaran, penanganan kunci, dan pembatalan.',
+    h4: 'Informasi Anda', p4a: 'Cara kami menggunakan informasi yang Anda kirim dijelaskan dalam', p4b: 'Kebijakan Privasi',
+    h5: 'Konten', p5: `Teks, foto, serta nama dan logo ${site.name} adalah milik kami atau digunakan dengan izin. Mohon jangan menyalinnya tanpa izin.`,
+    h6: 'Kontak', p6: 'Pertanyaan tentang ketentuan ini? Kirim pesan lewat WhatsApp di', note: 'Terjemahan ini disediakan untuk kemudahan Anda. Jika ada perbedaan, versi bahasa Inggris yang berlaku.',
+  },
+  ru: {
+    title: 'Условия обслуживания', description: 'Условия использования сайта Bali Property Care и отправки запроса на расчёт.',
+    h1: 'О сайте', p1: `Этот сайт принадлежит ${site.name} и предназначен для описания наших услуг по уходу за недвижимостью на Бали и приёма запросов на расчёт. Использование сайта не создаёт договора на услуги.`,
+    h2: 'Цены', p2: 'Цены на сайте — это цены «от» в индонезийских рупиях. Суммы в долларах США приведены для справки. Итоговая цена зависит от размера объекта, размера сада и графика и подтверждается письменно после осмотра объекта.',
+    h3: 'Расчёты и услуги', p3: 'Запрос на расчёт не является бронированием. Услуги начинаются только после того, как мы согласуем с вами план и цену в письменном договоре на услуги, где указаны график, условия оплаты, порядок обращения с ключами и отмена.',
+    h4: 'Ваши данные', p4a: 'Как мы используем информацию, которую вы нам отправляете, описано в нашей', p4b: 'Политике конфиденциальности',
+    h5: 'Содержимое', p5: `Тексты, фотографии, а также название и логотип ${site.name} принадлежат нам или используются с разрешения. Пожалуйста, не копируйте их без согласования.`,
+    h6: 'Контакты', p6: 'Вопросы по этим условиям? Напишите нам в WhatsApp по номеру', note: 'Этот перевод предоставлен для удобства. При расхождениях преимущественную силу имеет английская версия.',
+  },
+});
+---
+<Layout title={c.title} description={c.description}>
+  <section class="wrap max-w-3xl pt-14 pb-10 md:pt-20">
+    <p class="eyebrow">{t.legalLastUpdated} {t.legalUpdated}</p>
+    <h1 class="display mt-3">{c.title}</h1>
+
+    <div class="prose-bpc mt-10 text-[17px]">
+      <h2>{c.h1}</h2>
+      <p>{c.p1}</p>
+
+      <h2>{c.h2}</h2>
+      <p>{c.p2}</p>
+
+      <h2>{c.h3}</h2>
+      <p>{c.p3}</p>
+
+      <h2>{c.h4}</h2>
+      <p>{c.p4a} <a href={localePath(lang, '/privacy')}>{c.p4b}</a>.</p>
+
+      <h2>{c.h5}</h2>
+      <p>{c.p5}</p>
+
+      <h2>{c.h6}</h2>
+      <p>{c.p6} {site.whatsappDisplay}.</p>
+      {c.note && <p class="text-sm text-muted">{c.note}</p>}
+    </div>
+  </section>
+</Layout>

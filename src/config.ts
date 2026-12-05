@@ -10,6 +10,7 @@ import {
   META_PIXEL_ID,
   SHOW_CLIENT_LOGIN,
 } from 'astro:env/client';
+import { getLang, useT } from './i18n';
 
 export const site = {
   name: 'Bali Property Care',
@@ -30,17 +31,19 @@ export const site = {
   usdRate: 17900, // from the price list (Assumptions sheet); update before launch
 };
 
-export const defaultWaMessage =
-  "Hi Bali Property Care, I'd like to ask about your property care services.";
-
-export function waLink(message = defaultWaMessage) {
-  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
+// Default WhatsApp opening message, in the visitor's language.
+export function waLink(message?: string, lang?: string | null) {
+  const text = message ?? useT(lang).waMessage;
+  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
-export function rp(n: number) {
-  return 'Rp ' + n.toLocaleString('en-US');
+const numberLocale = { en: 'en-US', id: 'id-ID', ru: 'ru-RU' } as const;
+
+export function rp(n: number, lang?: string | null) {
+  return 'Rp ' + n.toLocaleString(numberLocale[getLang(lang)]);
 }
 
-export function usd(n: number) {
-  return '≈ US$' + Math.round(n / site.usdRate).toLocaleString('en-US');
+export function usd(n: number, lang?: string | null) {
+  const v = Math.round(n / site.usdRate).toLocaleString(numberLocale[getLang(lang)]);
+  return getLang(lang) === 'ru' ? `≈ $${v}` : `≈ US$${v}`;
 }

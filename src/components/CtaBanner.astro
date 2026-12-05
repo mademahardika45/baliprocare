@@ -3,8 +3,9 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import logo from '../assets/brand/logo-mist.png';
-import { photo, alts } from '../lib/photos';
-import { waLink } from '../config';
+import { photo, altsFor } from '../lib/photos';
+import { waLink, site } from '../config';
+import { getLang, useT, localePath } from '../i18n';
 
 interface Props {
   chip?: string;
@@ -14,11 +15,15 @@ interface Props {
   image?: string;
   primary?: 'quote' | 'whatsapp';
 }
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
+const alts = altsFor(lang);
+const L = (p: string) => localePath(lang, p);
 const {
-  chip = 'Peace of mind',
-  title = 'Ready to stop worrying',
-  tone2 = 'about your property?',
-  text = 'Tell us about your villa and we will reply within 24 hours with a plan and a price.',
+  chip = t.cta2.chip,
+  title = t.cta2.title,
+  tone2 = t.cta2.tone2,
+  text = t.cta2.text,
   image = 'garden-frangipani',
   primary = 'quote',
 } = Astro.props;
@@ -33,13 +38,13 @@ const {
         <div class="mt-6 flex flex-wrap gap-2.5">
           {primary === 'quote' ? (
             <>
-              <a href="/quote" class="btn btn-dark btn-lg" data-track="quote_cta" data-label="banner">Tell Us About My Villa <Icon name="arrow" class="arrow" /></a>
-              <a href={waLink()} target="_blank" rel="noopener" class="btn btn-line btn-lg" data-track="whatsapp_click" data-label="banner"><Icon name="chat" />Chat on WhatsApp</a>
+              <a href={L('/quote')} class="btn btn-dark btn-lg" data-track="quote_cta" data-label="banner">{t.cta2.tell} <Icon name="arrow" class="arrow" /></a>
+              <a href={waLink(undefined, lang)} target="_blank" rel="noopener" class="btn btn-line btn-lg" data-track="whatsapp_click" data-label="banner"><Icon name="chat" />{t.cta.whatsapp}</a>
             </>
           ) : (
             <>
-              <a href={waLink()} target="_blank" rel="noopener" class="btn btn-dark btn-lg" data-track="whatsapp_click" data-label="banner"><Icon name="chat" />Chat on WhatsApp</a>
-              <a href="/quote" class="btn btn-line btn-lg" data-track="quote_cta" data-label="banner">Request a Quote</a>
+              <a href={waLink(undefined, lang)} target="_blank" rel="noopener" class="btn btn-dark btn-lg" data-track="whatsapp_click" data-label="banner"><Icon name="chat" />{t.cta.whatsapp}</a>
+              <a href={L('/quote')} class="btn btn-line btn-lg" data-track="quote_cta" data-label="banner">{t.cta2.request}</a>
             </>
           )}
         </div>
@@ -50,10 +55,10 @@ const {
     </div>
     <div class="grid grid-cols-2 lg:grid-cols-1 lg:grid-rows-2">
       <div class="grid aspect-square place-items-center bg-deep lg:aspect-auto">
-        <Image src={logo} alt="Bali Property Care" width={96} height={86} class="h-auto w-16 sm:w-20" />
+        <Image src={logo} alt={site.name} width={96} height={86} class="h-auto w-16 sm:w-20" />
       </div>
-      <a href={waLink()} target="_blank" rel="noopener" class="group grid aspect-square place-items-center bg-mist text-deep transition hover:bg-sage/60 lg:aspect-auto" data-track="whatsapp_click" data-label="banner-tile">
-        <span class="flex items-center gap-2 text-lg font-medium tracking-tight sm:text-xl"><Icon name="arrow" class="size-5 transition group-hover:translate-x-1" />WhatsApp us</span>
+      <a href={waLink(undefined, lang)} target="_blank" rel="noopener" class="group grid aspect-square place-items-center bg-mist text-deep transition hover:bg-sage/60 lg:aspect-auto" data-track="whatsapp_click" data-label="banner-tile">
+        <span class="flex items-center gap-2 text-lg font-medium tracking-tight sm:text-xl"><Icon name="arrow" class="size-5 transition group-hover:translate-x-1" />{t.cta.whatsappUs}</span>
       </a>
     </div>
   </div>

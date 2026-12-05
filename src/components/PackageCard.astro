@@ -1,12 +1,15 @@
 ---
 import Icon from './Icon.astro';
 import { rp, usd } from '../config';
-import type { CollectionEntry } from 'astro:content';
+import { getLang, useT, localePath, fill } from '../i18n';
+import type { PackageEntry } from '../lib/content';
 
-interface Props { pkg: CollectionEntry<'packages'>; delay?: number }
+interface Props { pkg: PackageEntry; delay?: number }
 const { pkg, delay = 0 } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
 const p = pkg.data;
-const unit = p.unit === 'month' ? '/ month' : '/ turnover';
+const unit = p.unit === 'month' ? t.partials.perMonth : t.partials.perTurnover;
 ---
 <article
   class:list={[
@@ -17,16 +20,16 @@ const unit = p.unit === 'month' ? '/ month' : '/ turnover';
 >
   <div class="flex items-center justify-between gap-3">
     <p class="text-sm text-muted">{p.bestFor}</p>
-    {p.featured && <span class="chip bg-white">Most complete</span>}
+    {p.featured && <span class="chip bg-white">{t.partials.mostComplete}</span>}
   </div>
   <h3 class="mt-2 text-[2rem] leading-none font-medium tracking-[-0.045em]">{p.name}</h3>
 
   <div class="mt-6 border-b border-deep/10 pb-6">
-    <p class="text-sm text-muted">from</p>
+    <p class="text-sm text-muted">{t.partials.from}</p>
     <p class="text-[2.1rem] leading-tight font-medium tracking-[-0.05em] text-deep">
-      {rp(p.from)} <span class="text-base font-normal tracking-tight text-muted">{unit}</span>
+      {rp(p.from, lang)} <span class="text-base font-normal tracking-tight text-muted">{unit}</span>
     </p>
-    <p class="mt-1 text-sm text-muted">{usd(p.from)} · 1–2 bedroom villa</p>
+    <p class="mt-1 text-sm text-muted">{usd(p.from, lang)} · {t.partials.sizeNote}</p>
   </div>
 
   <ul class="mt-6 grid gap-3 text-[15px] text-deep">
@@ -35,8 +38,8 @@ const unit = p.unit === 'month' ? '/ month' : '/ turnover';
   {p.note && <p class="mt-4 text-sm text-muted">{p.note}</p>}
 
   <div class="mt-auto pt-8">
-    <a href={`/quote?package=${pkg.id}`} class:list={['btn w-full', p.featured ? 'btn-dark' : 'btn-line']} data-track="package_selected" data-label={pkg.id}>
-      Choose {p.name} <Icon name="arrow" class="arrow" />
+    <a href={localePath(lang, `/quote?package=${pkg.id}`)} class:list={['btn w-full', p.featured ? 'btn-dark' : 'btn-line']} data-track="package_selected" data-label={pkg.id}>
+      {fill(t.partials.choose, { name: p.name })} <Icon name="arrow" class="arrow" />
     </a>
   </div>
 </article>

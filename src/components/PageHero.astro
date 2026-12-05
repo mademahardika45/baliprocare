@@ -2,6 +2,7 @@
 // Inner-page hero (Healix layout: big title left, short text + action right)
 import Icon from './Icon.astro';
 import { waLink } from '../config';
+import { getLang, useT, localePath } from '../i18n';
 interface Props {
   eyebrow?: string;
   title: string;
@@ -11,14 +12,17 @@ interface Props {
   ctaLabel?: string;
   crumbs?: { href: string; label: string }[];
 }
-const { eyebrow, title, tone2, text, cta = 'quote', ctaLabel = 'Request a Free Quote', crumbs } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
+const L = (p: string) => localePath(lang, p);
+const { eyebrow, title, tone2, text, cta = 'quote', ctaLabel = t.cta.requestFree, crumbs } = Astro.props;
 ---
 <section class="wrap pt-10 pb-14 md:pt-20 md:pb-20">
   {crumbs && (
-    <nav aria-label="Breadcrumb" class="mb-8 text-sm text-muted">
+    <nav aria-label={t.partials.breadcrumb} class="mb-8 text-sm text-muted">
       <ol class="flex flex-wrap items-center gap-1.5">
-        <li><a href="/" class="hover:text-deep">Home</a></li>
-        {crumbs.map((c) => <li class="flex items-center gap-1.5"><span aria-hidden="true">/</span><a href={c.href} class="hover:text-deep">{c.label}</a></li>)}
+        <li><a href={L('/')} class="hover:text-deep">{t.home}</a></li>
+        {crumbs.map((c) => <li class="flex items-center gap-1.5"><span aria-hidden="true">/</span><a href={L(c.href)} class="hover:text-deep">{c.label}</a></li>)}
       </ol>
     </nav>
   )}
@@ -32,9 +36,9 @@ const { eyebrow, title, tone2, text, cta = 'quote', ctaLabel = 'Request a Free Q
       {cta !== 'none' && (
         <div class="mt-6 flex flex-wrap gap-2.5">
           {cta === 'quote' ? (
-            <a href="/quote" class="btn btn-dark" data-track="quote_cta" data-label="page-hero">{ctaLabel} <Icon name="arrow" class="arrow" /></a>
+            <a href={L('/quote')} class="btn btn-dark" data-track="quote_cta" data-label="page-hero">{ctaLabel} <Icon name="arrow" class="arrow" /></a>
           ) : (
-            <a href={waLink()} target="_blank" rel="noopener" class="btn btn-dark" data-track="whatsapp_click" data-label="page-hero"><Icon name="chat" />Chat on WhatsApp</a>
+            <a href={waLink(undefined, lang)} target="_blank" rel="noopener" class="btn btn-dark" data-track="whatsapp_click" data-label="page-hero"><Icon name="chat" />{t.cta.whatsapp}</a>
           )}
           <slot name="extra" />
         </div>

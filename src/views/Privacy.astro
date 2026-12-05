@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config';
+import { getLang, useT, pick } from '../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
+const host = site.url.replace('https://', '');
+const c = pick(lang, {
+  en: {
+    title: 'Privacy Policy', description: 'What personal data Bali Property Care collects through this website, why, and how we look after it.',
+    intro: `This policy explains what information ${site.name} ("we") collects when you use ${host}, why we collect it and how we look after it.`,
+    h1: 'What we collect', p1: 'When you send a quote request or a message, we collect the details you give us:',
+    l1: ['Your name, WhatsApp number and email address', 'Property details: location, type, bedrooms, pool, garden size and the services you need', 'Anything you write in the message box and any property photos you upload', 'How you heard about us'],
+    p2: 'If you accept cookies, we also use Google Analytics and the Meta Pixel to understand how visitors use the site and to measure our ads. These tools collect information such as pages visited and device type. If you decline, they are not loaded.',
+    h2: 'Why we collect it', l2: ['To reply to your inquiry and prepare a quote', 'To arrange a property visit and provide our services if you become a client', 'To improve our website and advertising (only with your consent)'],
+    p3: 'We never sell your data, and we only contact you about your inquiry or the services you use.',
+    h3: 'How we store it', p4: 'Inquiries are stored securely and only the team members who handle your request can see them. We keep inquiry details for as long as needed to respond and, for clients, for as long as we provide services and keep required records.',
+    h4: 'Your choices', p5a: 'You can ask us to see, correct or delete the information we hold about you at any time. Contact us on WhatsApp at', p5b: 'or by email at',
+    h5: 'Contact', p6: `${site.name}, Bali, Indonesia.`, note: '',
+  },
+  id: {
+    title: 'Kebijakan Privasi', description: 'Data pribadi apa yang dikumpulkan Bali Property Care melalui situs ini, alasannya, dan bagaimana kami menjaganya.',
+    intro: `Kebijakan ini menjelaskan informasi apa yang dikumpulkan ${site.name} ("kami") saat Anda menggunakan ${host}, alasan pengumpulannya, dan cara kami menjaganya.`,
+    h1: 'Apa yang kami kumpulkan', p1: 'Saat Anda mengirim permintaan penawaran atau pesan, kami mengumpulkan data yang Anda berikan:',
+    l1: ['Nama, nomor WhatsApp, dan alamat email Anda', 'Detail properti: lokasi, jenis, jumlah kamar tidur, kolam, ukuran taman, dan layanan yang Anda butuhkan', 'Apa pun yang Anda tulis di kotak pesan dan foto properti yang Anda unggah', 'Dari mana Anda mengenal kami'],
+    p2: 'Jika Anda menerima cookie, kami juga menggunakan Google Analytics dan Meta Pixel untuk memahami cara pengunjung memakai situs dan mengukur iklan kami. Alat ini mengumpulkan informasi seperti halaman yang dikunjungi dan jenis perangkat. Jika Anda menolak, alat ini tidak dimuat.',
+    h2: 'Mengapa kami mengumpulkannya', l2: ['Untuk membalas pertanyaan Anda dan menyiapkan penawaran', 'Untuk mengatur kunjungan properti dan memberikan layanan jika Anda menjadi klien', 'Untuk meningkatkan situs dan iklan kami (hanya dengan persetujuan Anda)'],
+    p3: 'Kami tidak pernah menjual data Anda, dan kami hanya menghubungi Anda terkait pertanyaan atau layanan yang Anda gunakan.',
+    h3: 'Bagaimana kami menyimpannya', p4: 'Permintaan disimpan dengan aman dan hanya anggota tim yang menangani permintaan Anda yang dapat melihatnya. Kami menyimpan data permintaan selama diperlukan untuk menjawab dan, untuk klien, selama kami memberikan layanan dan menyimpan catatan yang diwajibkan.',
+    h4: 'Pilihan Anda', p5a: 'Anda dapat meminta untuk melihat, memperbaiki, atau menghapus data tentang Anda kapan saja. Hubungi kami lewat WhatsApp di', p5b: 'atau lewat email di',
+    h5: 'Kontak', p6: `${site.name}, Bali, Indonesia.`, note: 'Terjemahan ini disediakan untuk kemudahan Anda. Jika ada perbedaan, versi bahasa Inggris yang berlaku.',
+  },
+  ru: {
+    title: 'Политика конфиденциальности', description: 'Какие персональные данные Bali Property Care собирает через этот сайт, зачем и как мы их защищаем.',
+    intro: `Эта политика объясняет, какую информацию ${site.name} («мы») собирает, когда вы пользуетесь сайтом ${host}, зачем мы её собираем и как защищаем.`,
+    h1: 'Что мы собираем', p1: 'Когда вы отправляете запрос на расчёт или сообщение, мы собираем данные, которые вы указываете:',
+    l1: ['Ваше имя, номер WhatsApp и адрес email', 'Данные об объекте: расположение, тип, количество спален, бассейн, размер сада и нужные услуги', 'Всё, что вы пишете в поле сообщения, и загруженные фото объекта', 'Как вы о нас узнали'],
+    p2: 'Если вы принимаете cookie, мы также используем Google Analytics и Meta Pixel, чтобы понимать, как посетители пользуются сайтом, и оценивать эффективность рекламы. Эти инструменты собирают такую информацию, как посещённые страницы и тип устройства. Если вы отказываетесь, они не загружаются.',
+    h2: 'Зачем мы это собираем', l2: ['Чтобы ответить на ваш запрос и подготовить расчёт', 'Чтобы организовать осмотр объекта и оказывать услуги, если вы станете клиентом', 'Чтобы улучшать сайт и рекламу (только с вашего согласия)'],
+    p3: 'Мы никогда не продаём ваши данные и связываемся с вами только по вашему запросу или по услугам, которыми вы пользуетесь.',
+    h3: 'Как мы храним данные', p4: 'Запросы хранятся надёжно, и их видят только сотрудники, которые занимаются вашим обращением. Данные запроса мы храним столько, сколько нужно для ответа, а для клиентов — пока оказываем услуги и храним обязательные записи.',
+    h4: 'Ваш выбор', p5a: 'Вы можете в любой момент попросить показать, исправить или удалить данные, которые мы о вас храним. Напишите нам в WhatsApp по номеру', p5b: 'или на email',
+    h5: 'Контакты', p6: `${site.name}, Бали, Индонезия.`, note: 'Этот перевод предоставлен для удобства. При расхождениях преимущественную силу имеет английская версия.',
+  },
+});
+---
+<Layout title={c.title} description={c.description}>
+  <section class="wrap max-w-3xl pt-14 pb-10 md:pt-20">
+    <p class="eyebrow">{t.legalLastUpdated} {t.legalUpdated}</p>
+    <h1 class="display mt-3">{c.title}</h1>
+
+    <div class="prose-bpc mt-10 text-[17px]">
+      <p>{c.intro}</p>
+
+      <h2>{c.h1}</h2>
+      <p>{c.p1}</p>
+      <ul>{c.l1.map((x) => <li>{x}</li>)}</ul>
+      <p>{c.p2}</p>
+
+      <h2>{c.h2}</h2>
+      <ul>{c.l2.map((x) => <li>{x}</li>)}</ul>
+      <p>{c.p3}</p>
+
+      <h2>{c.h3}</h2>
+      <p>{c.p4}</p>
+
+      <h2>{c.h4}</h2>
+      <p>{c.p5a} {site.whatsappDisplay}{site.email ? ` ${c.p5b} ${site.email}` : ''}.</p>
+
+      <h2>{c.h5}</h2>
+      <p>{c.p6}</p>
+      {c.note && <p class="text-sm text-muted">{c.note}</p>}
+    </div>
+  </section>
+</Layout>

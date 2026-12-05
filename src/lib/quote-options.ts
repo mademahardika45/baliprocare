@@ -65,3 +65,35 @@ export const MAX_PHOTOS = 5;
 export const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
 
 export const labelOf = (list: Option[], value: string) => list.find((o) => o.value === value)?.label ?? value;
+
+// Translated labels (stored values stay English-keyed so leads stay consistent).
+const labelsTr: Record<'id' | 'ru', Record<string, string>> = {
+  id: {
+    other_location: 'Lainnya (tulis area)', villa: 'Villa', house: 'Rumah', apartment: 'Apartemen', guesthouse: 'Guesthouse',
+    commercial: 'Komersial', yes: 'Ya', no: 'Tidak', none: 'Tidak ada', small: 'Kecil', medium: 'Sedang', large: 'Besar',
+    housekeeping: 'Housekeeping', 'pool-care': 'Kolam', 'garden-landscape': 'Taman', 'property-maintenance': 'Perawatan properti',
+    'not-sure': 'Belum yakin', 'care-basic': 'Care Basic', 'care-plus': 'Care Plus', 'rental-ready': 'Rental Ready', custom: 'Khusus',
+    'full-time': 'Sepanjang tahun', 'part-year': 'Sebagian tahun', rental: 'Properti sewa', 'not-in-bali': 'Tidak di Bali',
+    daily: 'Setiap hari', '2-3-week': '2–3 kali seminggu', weekly: 'Mingguan', 'one-off': 'Sekali saja',
+    instagram: 'Instagram', google: 'Google', referral: 'Rekomendasi', other: 'Lainnya',
+  },
+  ru: {
+    other_location: 'Другое (укажите район)', villa: 'Вилла', house: 'Дом', apartment: 'Апартаменты', guesthouse: 'Гестхаус',
+    commercial: 'Коммерческая', yes: 'Да', no: 'Нет', none: 'Нет', small: 'Небольшой', medium: 'Средний', large: 'Большой',
+    housekeeping: 'Уборка', 'pool-care': 'Бассейн', 'garden-landscape': 'Сад', 'property-maintenance': 'Обслуживание объекта',
+    'not-sure': 'Пока не знаю', 'care-basic': 'Care Basic', 'care-plus': 'Care Plus', 'rental-ready': 'Rental Ready', custom: 'Индивидуальный',
+    'full-time': 'Круглый год', 'part-year': 'Часть года', rental: 'Объект для аренды', 'not-in-bali': 'Не на Бали',
+    daily: 'Каждый день', '2-3-week': '2–3 раза в неделю', weekly: 'Раз в неделю', 'one-off': 'Разово',
+    instagram: 'Instagram', google: 'Google', referral: 'Рекомендация', other: 'Другое',
+  },
+};
+
+/** Option list with labels in the visitor's language (falls back to the English label). */
+export function localized(list: Option[], lang?: string | null): Option[] {
+  if (lang !== 'id' && lang !== 'ru') return list;
+  const t = labelsTr[lang];
+  return list.map((o) => {
+    const key = list === locations && o.value === 'other' ? 'other_location' : o.value;
+    return { value: o.value, label: t[key] ?? o.label };
+  });
+}

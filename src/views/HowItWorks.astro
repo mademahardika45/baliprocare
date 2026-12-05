@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Steps from '../components/Steps.astro';
+import WhatsAppReport from '../components/WhatsAppReport.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Icon from '../components/Icon.astro';
+import { photo, altsFor } from '../lib/photos';
+import { getLang, pick } from '../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const alts = altsFor(lang);
+const c = pick(lang, {
+  en: {
+    title: 'How Villa Care Works: 4 Simple Steps',
+    description: 'From first message to photo report: how Bali Property Care looks after your villa in Uluwatu and Canggu, in four simple steps. Get a quote.',
+    eyebrow: 'How it works', h1: 'No surprises.', tone: 'Just four steps.', cta: 'Begin Step One',
+    text: 'Here is exactly what happens from your first message to the first photo report.',
+    afterEyebrow: 'After you send a quote request', afterTitle: 'What happens next',
+    after: [
+      ['Within 24 hours', 'We reply on WhatsApp with questions or a first estimate.'],
+      ['Next', 'We book a short visit to see the property, pool and garden.'],
+      ['Then', 'You get a clear plan, schedule and monthly price in writing.'],
+      ['Start', 'Your crew starts. You get a photo report after every visit.'],
+    ],
+    rTitle: 'Visit complete', rNote: 'Pool cleaned, garden tidied and the villa checked. Everything is in order.', rAttn: 'One light bulb on the terrace needs replacing. We will bring a new one next visit.',
+    opEyebrow: 'How we operate', opTitle: 'Reliable by design.', opText: 'Contract staff handle monthly packages. Trusted freelancers help with one-off jobs, extra capacity and specialist work.',
+    ops: [
+      ['One point of contact', 'One English-speaking contact for every service. No chasing different people.'],
+      ['Keys stay safe', 'Only contract staff hold villa keys. Keys are logged and stored securely.'],
+      ['Backup staff', 'If a team member is unavailable, a replacement is sent.'],
+      ['Freelancers accompanied', 'Extra or specialist staff never work alone in your villa.'],
+    ],
+    ctaChip: 'Step one', ctaTitle: 'Tell us about', ctaTone: 'your property.',
+  },
+  id: {
+    title: 'Cara Kerja Perawatan Villa: 4 Langkah Mudah',
+    description: 'Dari pesan pertama sampai laporan foto: cara Bali Property Care merawat villa Anda di Uluwatu dan Canggu dalam empat langkah mudah. Minta penawaran.',
+    eyebrow: 'Cara kerja', h1: 'Tanpa kejutan.', tone: 'Hanya empat langkah.', cta: 'Mulai Langkah Pertama',
+    text: 'Inilah yang terjadi, dari pesan pertama Anda sampai laporan foto pertama.',
+    afterEyebrow: 'Setelah Anda mengirim permintaan penawaran', afterTitle: 'Apa yang terjadi selanjutnya',
+    after: [
+      ['Dalam 24 jam', 'Kami membalas lewat WhatsApp dengan pertanyaan atau perkiraan awal.'],
+      ['Selanjutnya', 'Kami jadwalkan kunjungan singkat untuk melihat properti, kolam, dan taman.'],
+      ['Kemudian', 'Anda menerima rencana, jadwal, dan harga bulanan yang jelas secara tertulis.'],
+      ['Mulai', 'Tim Anda mulai bekerja. Anda menerima laporan foto setelah setiap kunjungan.'],
+    ],
+    rTitle: 'Kunjungan selesai', rNote: 'Kolam dibersihkan, taman dirapikan, dan villa diperiksa. Semuanya beres.', rAttn: 'Satu bohlam lampu di teras perlu diganti. Kami bawakan yang baru pada kunjungan berikutnya.',
+    opEyebrow: 'Cara kami bekerja', opTitle: 'Andal sejak dirancang.', opText: 'Staf kontrak menangani paket bulanan. Freelancer terpercaya membantu pekerjaan sekali jalan, tambahan tenaga, dan pekerjaan khusus.',
+    ops: [
+      ['Satu titik kontak', 'Satu kontak berbahasa Inggris untuk semua layanan. Tak perlu mengejar banyak orang.'],
+      ['Kunci tetap aman', 'Hanya staf kontrak yang memegang kunci villa. Kunci dicatat dan disimpan dengan aman.'],
+      ['Staf pengganti', 'Jika anggota tim berhalangan, kami kirim penggantinya.'],
+      ['Freelancer selalu didampingi', 'Staf tambahan atau spesialis tidak pernah bekerja sendirian di villa Anda.'],
+    ],
+    ctaChip: 'Langkah pertama', ctaTitle: 'Ceritakan tentang', ctaTone: 'properti Anda.',
+  },
+  ru: {
+    title: 'Как устроен уход за виллой: 4 простых шага',
+    description: 'От первого сообщения до фотоотчёта: как Bali Property Care заботится о вашей вилле в Улувату и Чангу за четыре простых шага. Запросите расчёт.',
+    eyebrow: 'Как это работает', h1: 'Без сюрпризов.', tone: 'Всего четыре шага.', cta: 'Сделать первый шаг',
+    text: 'Вот что происходит от вашего первого сообщения до первого фотоотчёта.',
+    afterEyebrow: 'После отправки запроса на расчёт', afterTitle: 'Что будет дальше',
+    after: [
+      ['В течение 24 часов', 'Отвечаем в WhatsApp: задаём вопросы или называем предварительную оценку.'],
+      ['Далее', 'Назначаем короткий визит, чтобы осмотреть объект, бассейн и сад.'],
+      ['Затем', 'Вы получаете понятный план, график и ежемесячную цену в письменном виде.'],
+      ['Старт', 'Ваша бригада приступает к работе. После каждого визита вы получаете фотоотчёт.'],
+    ],
+    rTitle: 'Визит завершён', rNote: 'Бассейн вычищен, сад приведён в порядок, вилла проверена. Всё в порядке.', rAttn: 'На террасе нужно заменить одну лампочку. Привезём новую на следующий визит.',
+    opEyebrow: 'Как мы работаем', opTitle: 'Надёжность по замыслу.', opText: 'Пакеты ведёт штатный персонал. Проверенные фрилансеры помогают с разовыми работами, дополнительной нагрузкой и специализированными задачами.',
+    ops: [
+      ['Один контакт', 'Один контакт на английском по всем услугам. Не нужно искать разных людей.'],
+      ['Ключи в безопасности', 'Ключи от виллы есть только у штатных сотрудников. Ключи учитываются и надёжно хранятся.'],
+      ['Подменный персонал', 'Если сотрудник не может выйти, присылаем замену.'],
+      ['Фрилансеры не одни', 'Дополнительные и узкие специалисты никогда не остаются на вилле без сопровождения.'],
+    ],
+    ctaChip: 'Шаг первый', ctaTitle: 'Расскажите о', ctaTone: 'своём объекте.',
+  },
+});
+const opIcons = ['chat', 'key', 'users', 'shield'];
+---
+<Layout title={c.title} description={c.description}>
+  <PageHero
+    eyebrow={c.eyebrow}
+    title={c.h1}
+    tone2={c.tone}
+    ctaLabel={c.cta}
+    text={c.text}
+    crumbs={[{ href: '/how-it-works', label: c.eyebrow }]}
+  />
+
+  <section class="wrap pb-20 md:pb-28">
+    <Steps detailed />
+  </section>
+
+  <section class="wrap pb-20 md:pb-28">
+    <div class="grid gap-3 lg:grid-cols-2">
+      <div class="card p-6 sm:p-10" data-reveal>
+        <p class="eyebrow">{c.afterEyebrow}</p>
+        <h2 class="mt-2 text-[2.2rem] leading-tight tracking-[-0.045em]">{c.afterTitle}</h2>
+        <ol class="mt-8 grid gap-0">
+          {c.after.map((a, i) => (
+            <li class="relative grid grid-cols-[auto_1fr] gap-4 pb-7 last:pb-0">
+              <span class="relative z-10 grid size-8 place-items-center rounded-full bg-deep text-sm font-medium text-white">{i + 1}</span>
+              {i < c.after.length - 1 && <span class="absolute top-8 bottom-0 left-4 w-px bg-deep/15" aria-hidden="true"></span>}
+              <div>
+                <p class="font-medium text-deep">{a[0]}</p>
+                <p class="text-body">{a[1]}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="relative isolate min-h-[420px] overflow-hidden rounded-[var(--radius-card)] p-6 sm:p-8" data-reveal="1">
+        <Image src={photo('pool-cleaning')} alt={alts['pool-cleaning']} widths={[600, 900]} sizes="(min-width:1024px) 50vw, 100vw" class="absolute inset-0 -z-10 size-full object-cover" />
+        <div class="flex h-full items-end justify-end">
+          <WhatsAppReport title={c.rTitle} note={c.rNote} photos={['ba-pool-before', 'ba-pool-after']} attention={c.rAttn} class="w-full max-w-sm" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pb-6">
+    <SectionHead eyebrow={c.opEyebrow} title={c.opTitle} align="split">
+      {c.opText}
+    </SectionHead>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {c.ops.map((o, i) => (
+        <div class="card p-6" data-reveal={i}>
+          <span class="grid size-11 place-items-center rounded-full bg-mist text-sea-deep"><Icon name={opIcons[i]} /></span>
+          <h3 class="mt-8 text-xl tracking-[-0.03em]">{o[0]}</h3>
+          <p class="mt-2 text-[15px] text-muted">{o[1]}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBanner chip={c.ctaChip} title={c.ctaTitle} tone2={c.ctaTone} image="garden-villa" />
+</Layout>

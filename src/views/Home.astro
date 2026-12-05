@@ -1,0 +1,249 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import PackageCard from '../components/PackageCard.astro';
+import Steps from '../components/Steps.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import AreaMap from '../components/AreaMap.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import HeroSlides from '../components/HeroSlides.astro';
+import BlurText from '../components/BlurText.astro';
+import ChatSim from '../components/ChatSim.astro';
+import { photo, altsFor } from '../lib/photos';
+import { getServices, getPackages } from '../lib/content';
+import { waLink } from '../config';
+import { getLang, useT, pick, localePath } from '../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
+const alts = altsFor(lang);
+const L = (p: string) => localePath(lang, p);
+const services = await getServices(lang);
+const packages = await getPackages(lang);
+// Crops from the HOUSEKEEPERS folder: every face in the photo is kept (src/assets/photos/hk-*.jpg). Sample photos.
+const heroPeople = ['hk-0', 'hk-5', 'hk-2', 'hk-1', 'hk-7', 'hk-4', 'hk-3', 'hk-6'];
+const heroSlides = ['villa-pool', 'villa-suite', 'pool-garden', 'bedroom-timber', 'pool-cabana', 'garden-villa', 'pool-lush'];
+
+const c = pick(lang, {
+  en: {
+    title: 'Villa Care in Uluwatu & Canggu, Bali',
+    description: 'Villa housekeeping, pool care, garden and maintenance in Uluwatu & Canggu. Photo report after every visit. Get a free quote in 90 seconds.',
+    h1a: ['Your', 'property'], h1b: ['in good', 'hands.'],
+    intro: 'Bali Property Care looks after villas, homes and small businesses in Uluwatu and Canggu, Bali. Our vetted local crews handle housekeeping, pool care, garden maintenance and repairs, and send a photo report after every visit. Packages start from Rp 2,000,000 per month for a 1–2 bedroom villa.',
+    start: 'Start in 90 Seconds',
+    trust: ['Trusted hands, carefully vetted', 'Proof after every visit', 'Always covered, never missed', 'One contact, zero chasing'],
+    svcEyebrow: 'Services', svcTitle: 'Four services.', svcTone: 'One team.', svcText: 'Monthly packages or one-off jobs, built around your villa. Every property is different, so tell us what you need.',
+    stLead: 'You enjoy the property.', stRest: 'We take care of the rest, with the same crew every visit, a photo report you can check from anywhere and clear monthly pricing.',
+    why: [['You enjoy the property', 'We take care of the rest, whether you live here or abroad.'], ['Same crew, same standard', 'The same team visits every time and works from our checklists.'], ['Clear monthly pricing', 'One monthly price agreed upfront. No surprise bills.']],
+    howEyebrow: 'How it works', howTitle: 'Four steps', howTone: 'to peace of mind.', howLink: 'See the full process',
+    prChip: 'Photo reports', prTitle: 'See every visit.', prTone: 'From anywhere.', prText: 'Before and after photos, plus a short note on anything that needs attention, sent on WhatsApp after each visit.',
+    prCards: ['We reply within 24 hours', 'One English-speaking contact', 'A photo report after every visit', 'A dedicated crew in each zone'],
+    pkEyebrow: 'Packages', pkTitle: 'Clear monthly pricing.', pkTone: 'No surprise bills.', pkText: 'Starting prices for a 1–2 bedroom villa. Final price depends on your property size.',
+    pkCustom: 'Need something different? We build custom plans.', pkAll: 'Compare all packages',
+    baEyebrow: 'Before and after', baTitle: 'The difference', baTone: 'a visit makes.', baText: 'Drag the handle to compare.',
+    baLabels: ['Pool', 'Garden', 'Bedroom'],
+    arEyebrow: 'Service areas', arTitle: 'Uluwatu and Canggu.', arTone: 'Two zones, two crews.', arLink: 'See the areas we cover',
+    crew: ['Uluwatu crew', 'Canggu crew'],
+    ctaText: "We reply within 24 hours. Tell us about your villa and we'll send a plan and a price.",
+  },
+  id: {
+    title: 'Perawatan Villa di Uluwatu & Canggu, Bali',
+    description: 'Housekeeping villa, perawatan kolam, taman dan pemeliharaan di Uluwatu & Canggu. Laporan foto setelah setiap kunjungan. Minta penawaran gratis dalam 90 detik.',
+    h1a: ['Properti', 'Anda'], h1b: ['di', 'tangan aman.'],
+    intro: 'Bali Property Care merawat villa, rumah, dan usaha kecil di Uluwatu dan Canggu, Bali. Tim lokal kami yang telah diseleksi menangani housekeeping, perawatan kolam, perawatan taman, dan perbaikan, lalu mengirim laporan foto setelah setiap kunjungan. Paket mulai dari Rp 2.000.000 per bulan untuk villa 1–2 kamar tidur.',
+    start: 'Mulai dalam 90 Detik',
+    trust: ['Tangan terpercaya, diseleksi dengan cermat', 'Bukti setelah setiap kunjungan', 'Selalu tertangani, tak pernah terlewat', 'Satu kontak, tanpa repot menagih'],
+    svcEyebrow: 'Layanan', svcTitle: 'Empat layanan.', svcTone: 'Satu tim.', svcText: 'Paket bulanan atau pekerjaan sekali jalan, disesuaikan dengan villa Anda. Setiap properti berbeda, jadi ceritakan kebutuhan Anda.',
+    stLead: 'Anda menikmati properti.', stRest: 'Kami mengurus sisanya, dengan tim yang sama setiap kunjungan, laporan foto yang bisa Anda cek dari mana saja, dan harga bulanan yang jelas.',
+    why: [['Anda menikmati properti', 'Kami mengurus sisanya, baik Anda tinggal di sini maupun di luar negeri.'], ['Tim sama, standar sama', 'Tim yang sama datang setiap kali dan bekerja sesuai daftar periksa kami.'], ['Harga bulanan yang jelas', 'Satu harga bulanan disepakati di awal. Tanpa tagihan kejutan.']],
+    howEyebrow: 'Cara kerja', howTitle: 'Empat langkah', howTone: 'menuju ketenangan pikiran.', howLink: 'Lihat proses lengkap',
+    prChip: 'Laporan foto', prTitle: 'Lihat setiap kunjungan.', prTone: 'Dari mana saja.', prText: 'Foto sebelum dan sesudah, plus catatan singkat tentang hal yang perlu perhatian, dikirim lewat WhatsApp setelah setiap kunjungan.',
+    prCards: ['Kami membalas dalam 24 jam', 'Satu kontak yang berbahasa Inggris', 'Laporan foto setelah setiap kunjungan', 'Tim khusus di setiap zona'],
+    pkEyebrow: 'Paket', pkTitle: 'Harga bulanan yang jelas.', pkTone: 'Tanpa tagihan kejutan.', pkText: 'Harga mulai dari untuk villa 1–2 kamar tidur. Harga akhir bergantung pada ukuran properti Anda.',
+    pkCustom: 'Butuh yang berbeda? Kami buatkan paket khusus.', pkAll: 'Bandingkan semua paket',
+    baEyebrow: 'Sebelum dan sesudah', baTitle: 'Perbedaan yang', baTone: 'dihasilkan satu kunjungan.', baText: 'Geser pegangan untuk membandingkan.',
+    baLabels: ['Kolam', 'Taman', 'Kamar tidur'],
+    arEyebrow: 'Area layanan', arTitle: 'Uluwatu dan Canggu.', arTone: 'Dua zona, dua tim.', arLink: 'Lihat area yang kami layani',
+    crew: ['Tim Uluwatu', 'Tim Canggu'],
+    ctaText: 'Kami membalas dalam 24 jam. Ceritakan tentang villa Anda dan kami kirim rencana beserta harganya.',
+  },
+  ru: {
+    title: 'Уход за виллами в Улувату и Чангу, Бали',
+    description: 'Уборка вилл, уход за бассейном, садом и обслуживание в Улувату и Чангу. Фотоотчёт после каждого визита. Бесплатный расчёт за 90 секунд.',
+    h1a: ['Ваша', 'недвижимость'], h1b: ['в', 'надёжных руках.'],
+    intro: 'Bali Property Care заботится о виллах, домах и малом бизнесе в Улувату и Чангу на Бали. Наши проверенные местные бригады занимаются уборкой, уходом за бассейном и садом, мелким ремонтом и присылают фотоотчёт после каждого визита. Пакеты от Rp 2 000 000 в месяц для виллы с 1–2 спальнями.',
+    start: 'Начать за 90 секунд',
+    trust: ['Надёжные руки, тщательно проверенные', 'Подтверждение после каждого визита', 'Всегда на связи, ничего не упущено', 'Один контакт, без напоминаний'],
+    svcEyebrow: 'Услуги', svcTitle: 'Четыре услуги.', svcTone: 'Одна команда.', svcText: 'Ежемесячные пакеты или разовые работы под вашу виллу. Все объекты разные, расскажите, что вам нужно.',
+    stLead: 'Вы наслаждаетесь виллой.', stRest: 'Остальное берём на себя: одна и та же бригада на каждом визите, фотоотчёт, который можно посмотреть откуда угодно, и понятная ежемесячная цена.',
+    why: [['Вы наслаждаетесь виллой', 'Остальное берём на себя, живёте ли вы здесь или за границей.'], ['Та же бригада, тот же стандарт', 'На каждый визит приезжает одна и та же команда и работает по нашим чек-листам.'], ['Понятная ежемесячная цена', 'Одна цена в месяц, согласованная заранее. Никаких неожиданных счетов.']],
+    howEyebrow: 'Как это работает', howTitle: 'Четыре шага', howTone: 'к спокойствию.', howLink: 'Весь процесс подробно',
+    prChip: 'Фотоотчёты', prTitle: 'Видите каждый визит.', prTone: 'Откуда угодно.', prText: 'Фото до и после и короткая заметка о том, что требует внимания, приходят в WhatsApp после каждого визита.',
+    prCards: ['Отвечаем в течение 24 часов', 'Один контакт на английском', 'Фотоотчёт после каждого визита', 'Своя бригада в каждой зоне'],
+    pkEyebrow: 'Пакеты', pkTitle: 'Понятная ежемесячная цена.', pkTone: 'Без неожиданных счетов.', pkText: 'Цены «от» для виллы с 1–2 спальнями. Итоговая цена зависит от размера объекта.',
+    pkCustom: 'Нужно что-то другое? Составим индивидуальный план.', pkAll: 'Сравнить все пакеты',
+    baEyebrow: 'До и после', baTitle: 'Какая разница', baTone: 'после одного визита.', baText: 'Потяните ползунок, чтобы сравнить.',
+    baLabels: ['Бассейн', 'Сад', 'Спальня'],
+    arEyebrow: 'Зоны обслуживания', arTitle: 'Улувату и Чангу.', arTone: 'Две зоны, две бригады.', arLink: 'Где мы работаем',
+    crew: ['Бригада в Улувату', 'Бригада в Чангу'],
+    ctaText: 'Отвечаем в течение 24 часов. Расскажите о своей вилле, и мы пришлём план и цену.',
+  },
+});
+
+const trustIcons = ['shield', 'camera', 'users', 'chat'];
+const whyIcons = ['sun', 'users', 'doc'];
+const prIcons = ['clock', 'chat', 'camera', 'users'];
+---
+<Layout
+  title={c.title}
+  description={c.description}
+>
+  <!-- 1. Hero -->
+  <section class="relative isolate overflow-hidden">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(60rem_30rem_at_50%_110%,#CDE8E5_0%,transparent_70%),radial-gradient(40rem_24rem_at_100%_0%,rgba(122,178,178,.22),transparent_70%)]"></div>
+    <div class="wrap pt-12 pb-14 text-center md:pt-24 md:pb-20">
+      <h1 class="display-hero mx-auto animate-rise [animation-delay:80ms]">
+        <span class="block">{c.h1a[0]} <HeroSlides names={heroSlides} /> {c.h1a[1]}</span>{' '}
+        <span class="tone2 block">{c.h1b[0]} <HeroSlides names={heroPeople} offset={1400} width="1.6em" widthDesktop="2em" /> {c.h1b[1]}</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl animate-rise text-base leading-relaxed text-muted [animation-delay:140ms] md:mt-8 md:text-lg">
+        {c.intro}
+      </p>
+      <div class="mt-8 flex animate-rise flex-col justify-center gap-2.5 [animation-delay:200ms] sm:flex-row md:mt-10">
+        <a href={L('/quote')} class="btn btn-dark btn-lg" data-track="quote_cta" data-label="hero">{c.start} <Icon name="arrow" class="arrow" /></a>
+        <a href={waLink(undefined, lang)} target="_blank" rel="noopener" class="btn btn-line btn-lg" data-track="whatsapp_click" data-label="hero"><Icon name="chat" />{t.cta.whatsapp}</a>
+      </div>
+    </div>
+
+    <!-- 2. Trust strip -->
+    <div class="wrap pb-6">
+      <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] bg-deep/8 lg:grid-cols-4" data-reveal>
+        {c.trust.map((text, i) => (
+          <li class="flex items-center gap-2.5 bg-white px-3.5 py-4 text-[14px] leading-snug text-deep sm:gap-3 sm:px-5 sm:py-5 sm:text-[15px]">
+            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-mist text-sea-deep sm:size-10"><Icon name={trustIcons[i]} /></span>{text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Services -->
+  <section class="wrap section" id="services">
+    <SectionHead eyebrow={c.svcEyebrow} title={c.svcTitle} tone2={c.svcTone} align="split">
+      {c.svcText}
+    </SectionHead>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((s, i) => <ServiceCard service={s} delay={i} />)}
+    </div>
+  </section>
+
+  <!-- 4. Why Bali Property Care -->
+  <section class="wrap pb-20 md:pb-28">
+    <BlurText
+      class="statement mx-auto max-w-4xl text-center"
+      lead={c.stLead}
+      rest={c.stRest}
+    />
+    <div class="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-6">
+      {c.why.map((w, i) => (
+        <div class="text-center" data-reveal={i}>
+          <span class="mx-auto grid size-12 place-items-center rounded-full glass text-sea-deep"><Icon name={whyIcons[i]} /></span>
+          <h3 class="mt-4 text-lg tracking-[-0.025em]">{w[0]}</h3>
+          <p class="mx-auto mt-1 max-w-[17rem] text-[15px] text-muted">{w[1]}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 5. How it works -->
+  <section class="wrap pb-20 md:pb-28">
+    <SectionHead eyebrow={c.howEyebrow} title={c.howTitle} tone2={c.howTone} align="split">
+      <a href={L('/how-it-works')} class="inline-flex items-center gap-2 font-medium text-deep hover:underline">{c.howLink} <Icon name="arrow" class="size-4" /></a>
+    </SectionHead>
+    <Steps />
+  </section>
+
+  <!-- Photo reports: full-width photo section -->
+  <section class="wrap pb-20 md:pb-28">
+    <div class="relative isolate grid overflow-hidden rounded-[var(--radius-card)] bg-night " data-reveal>
+      <!-- Photo is mirrored so the person sits to the right of the text -->
+      <Image src={photo('anywhere')} alt={alts['anywhere']} widths={[900, 1600, 2000]} sizes="100vw" class="absolute inset-0 -z-20 size-full -scale-x-100 object-cover [object-position:40%_50%]" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-night/85 via-night/45 to-night/10"></div>
+
+      <div class="flex flex-col p-6 text-white sm:p-10 lg:min-h-[640px] lg:p-14">
+        <span class="chip chip-white self-start">{c.prChip}</span>
+        <h2 class="title mt-6 max-w-xl text-ice">{c.prTitle} <span class="text-mist/70">{c.prTone}</span></h2>
+        <p class="mt-5 max-w-md text-lg text-mist/85">{c.prText}</p>
+        <div class="mt-10 grid grid-cols-2 gap-3 lg:mt-auto lg:max-w-xl lg:pt-10">
+          {c.prCards.map((text, i) => (
+            <div class="glass-dark flex min-h-32 flex-col justify-between rounded-2xl p-5">
+              <span class="grid size-10 place-items-center rounded-full bg-white/10 text-mist"><Icon name={prIcons[i]} /></span>
+              <p class="mt-6 text-[1.15rem] leading-snug font-medium tracking-[-0.025em] text-white">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Floating chat (no card): full-height column on the right on desktop; newest message sits at the bottom -->
+      <ChatSim class="px-6 pb-8 sm:px-10 lg:absolute lg:inset-y-0 lg:right-10 lg:w-[22rem] lg:max-w-none lg:px-0 lg:py-10 2xl:w-[26rem]" />
+    </div>
+  </section>
+
+  <!-- 6. Packages teaser -->
+  <section class="wrap pb-20 md:pb-28" id="packages">
+    <SectionHead eyebrow={c.pkEyebrow} title={c.pkTitle} tone2={c.pkTone} align="split">
+      {c.pkText}
+    </SectionHead>
+    <div class="grid gap-3 lg:grid-cols-3">
+      {packages.map((p, i) => <PackageCard pkg={p} delay={i} />)}
+    </div>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-[15px] text-muted">
+      <p>{c.pkCustom}</p>
+      <a href={L('/packages')} class="btn btn-white">{c.pkAll} <Icon name="arrow" class="arrow" /></a>
+    </div>
+  </section>
+
+  <!-- 7. Before and after -->
+  <section class="wrap pb-20 md:pb-28">
+    <SectionHead eyebrow={c.baEyebrow} title={c.baTitle} tone2={c.baTone} align="split">
+      {c.baText}
+    </SectionHead>
+    <div class="grid gap-3 md:grid-cols-3">
+      <div data-reveal="0"><BeforeAfter before="ba-pool-before" after="ba-pool-after" label={c.baLabels[0]} /></div>
+      <div data-reveal="1"><BeforeAfter before="ba-garden-before" after="ba-garden-after" label={c.baLabels[1]} /></div>
+      <div data-reveal="2"><BeforeAfter before="ba-bed-before" after="ba-bed-after" label={c.baLabels[2]} /></div>
+    </div>
+  </section>
+
+  <!-- 8. Areas and testimonials -->
+  <section class="wrap pb-6">
+    <div class="grid gap-3 lg:grid-cols-[1fr_1.1fr]">
+      <div class="card flex flex-col p-6 sm:p-8" data-reveal>
+        <p class="eyebrow">{c.arEyebrow}</p>
+        <h2 class="mt-2 text-[2rem] leading-tight tracking-[-0.045em]">{c.arTitle} <span class="tone2">{c.arTone}</span></h2>
+        <AreaMap class="mt-6" />
+        <a href={L('/areas')} class="btn btn-line mt-6 self-start">{c.arLink} <Icon name="arrow" class="arrow" /></a>
+      </div>
+      <div class="grid gap-3 sm:grid-rows-2">
+        {[
+          { img: 'villa-suite', area: c.crew[0], places: 'Pecatu, Bingin, Ungasan' },
+          { img: 'pool-lush', area: c.crew[1], places: 'Berawa, Pererenan, Batu Bolong, Echo Beach' },
+        ].map((z, i) => (
+          <figure class="relative min-h-60 overflow-hidden rounded-[var(--radius-card)]" data-reveal={i}>
+            <Image src={photo(z.img)} alt={alts[z.img] ?? ''} widths={[500, 900]} sizes="(min-width:1024px) 40vw, 100vw" class="absolute inset-0 size-full object-cover" />
+            <figcaption class="glass absolute inset-x-3 bottom-3 rounded-2xl px-4 py-3">
+              <span class="block font-medium text-deep">{z.area}</span>
+              <span class="block text-sm text-muted">{z.places}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Final call to action -->
+  <CtaBanner text={c.ctaText} />
+</Layout>

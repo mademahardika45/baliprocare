@@ -48,6 +48,22 @@
   .display-hero > span { white-space: nowrap; }
   @media (min-width: 640px) { .display-hero { font-size: min(calc((100vw - 3rem) / 8.4), 12rem); } }
   @media (min-width: 1024px) { .display-hero { font-size: min(calc((100vw - 5rem) / 8.4), 14rem); } }
+  /* Longer words in Indonesian and Russian: shrink the hero so each line still fits on one line */
+  :lang(id) .display-hero { font-size: min(calc((100vw - 2rem) / 10.2), 12rem); }
+  :lang(ru) .display-hero { font-size: min(calc((100vw - 2rem) / 12.6), 12rem); }
+  /* Phones: bigger text that wraps onto two lines instead of one tiny line */
+  @media (max-width: 639px) {
+    :lang(id) .display-hero, :lang(ru) .display-hero { font-size: calc((100vw - 2rem) / 8.8); }
+    :lang(id) .display-hero > span, :lang(ru) .display-hero > span { white-space: normal; }
+  }
+  @media (min-width: 640px) {
+    :lang(id) .display-hero { font-size: min(calc((100vw - 3rem) / 10.8), 12rem); }
+    :lang(ru) .display-hero { font-size: min(calc((100vw - 3rem) / 13.2), 12rem); }
+  }
+  @media (min-width: 1024px) {
+    :lang(id) .display-hero { font-size: min(calc((100vw - 5rem) / 10.8), 14rem); }
+    :lang(ru) .display-hero { font-size: min(calc((100vw - 5rem) / 13.2), 14rem); }
+  }
   .title { font-size: clamp(2rem, 5.4vw, 3.75rem); line-height: 1.02; letter-spacing: var(--tracking-display); @apply font-medium text-deep; }
   .statement { font-size: clamp(1.6rem, 3.9vw, 2.9rem); line-height: 1.12; letter-spacing: var(--tracking-title); @apply font-medium text-deep; }
   .tone2 { @apply text-soft; }

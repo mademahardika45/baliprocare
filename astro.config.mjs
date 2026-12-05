@@ -14,12 +14,15 @@ export default defineConfig({
   output: 'static', // pages are prerendered; only /api/* runs on the server
   adapter: node({ mode: 'standalone' }),
   integrations: [
-    sitemap({ filter: (page) => !page.includes('/thank-you') && !page.includes('/api/') }),
+    sitemap({
+      filter: (page) => !page.includes('/thank-you') && !page.includes('/api/'),
+      i18n: { defaultLocale: 'en', locales: { en: 'en-US', id: 'id-ID', ru: 'ru-RU' } },
+    }),
   ],
-  // English first. Add 'id' here (plus src/i18n/id.ts) to launch Indonesian later.
+  // English at /, Indonesian at /id/, Russian at /ru/ (see src/i18n and src/pages/[...path].astro)
   i18n: {
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: ['en', 'id', 'ru'],
     routing: { prefixDefaultLocale: false },
   },
   env: {

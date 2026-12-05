@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { site } from '../config';
+import { locales, getLang, useT, localePath, switchPath, ogLocale, sitemapLocales } from '../i18n';
 
 interface Props {
   title: string; // page title without brand
@@ -11,8 +12,13 @@ interface Props {
   image?: string; // path under /public
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  alternates?: boolean; // hreflang links to the other languages (off for pages that exist in one language only)
 }
-const { title, description, image = '/og-image.jpg', noindex = false, jsonLd } = Astro.props;
+const { title, description, image = '/og-image.jpg', noindex = false, jsonLd, alternates = true } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
+const origin = (Astro.site ?? site.url).toString().replace(/\/$/, '');
+const altLinks = alternates ? locales.map((l) => ({ l, href: origin + switchPath(Astro.url.pathname, l) })) : [];
 
 const fullTitle = `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
@@ -24,7 +30,9 @@ const business = {
   '@id': `${site.url}/#business`,
   name: site.name,
   slogan: site.tagline,
-  description: 'Housekeeping, pool care, garden and property maintenance for villas, homes and small businesses in Uluwatu and Canggu, Bali.',
+  description: t.businessDescription,
+  inLanguage: sitemapLocales[lang],
+  availableLanguage: ['English', 'Indonesian', 'Russian'],
   url: site.url,
   logo: `${site.url}/icon-512.png`,
   image: `${site.url}/og-image.jpg`,
@@ -39,14 +47,44 @@ const ld = [business, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) :
 const tracking = { gtm: site.gtmId, ga4: site.gtmId ? null : site.ga4Id, pixel: site.metaPixelId };
 ---
 <!doctype html>
-<html lang={Astro.currentLocale ?? 'en'}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>document.documentElement.classList.add('js')</script>
+    {alternates && (
+      <script is:inline define:vars={{ lang }}>
+        // Language detection, only on the English (unprefixed) URL: send visitors to the language they chose
+        // earlier (localStorage) or, first time, to their browser language. A language picked with the
+        // switcher is remembered and never overridden. Links that already carry /id/ or /ru/ are respected.
+        (function () {
+          if (lang !== 'en') return;
+          try {
+            var supported = ['en', 'id', 'ru'];
+            var target = localStorage.getItem('bpc-lang');
+            if (supported.indexOf(target) === -1) {
+              target = 'en';
+              var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+              for (var i = 0; i < prefs.length; i++) {
+                var code = String(prefs[i]).toLowerCase().split('-')[0];
+                if (code === 'in') code = 'id';
+                if (supported.indexOf(code) !== -1) { target = code; break; }
+              }
+              localStorage.setItem('bpc-lang', target);
+            }
+            if (target !== 'en') {
+              var p = location.pathname === '/' ? '/' : location.pathname;
+              location.replace('/' + target + p + location.search + location.hash);
+            }
+          } catch (e) {}
+        })();
+      </script>
+    )}
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {altLinks.map((a) => <link rel="alternate" hreflang={sitemapLocales[a.l].split("-")[0]} href={a.href} />)}
+    {altLinks.length > 0 && <link rel="alternate" hreflang="x-default" href={altLinks[0].href} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#EEF7FF" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -62,7 +100,8 @@ const tracking = { gtm: site.gtmId, ga4: site.gtmId ? null : site.ga4Id, pixel: 
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {altLinks.filter((a) => a.l !== lang).map((a) => <meta property="og:locale:alternate" content={ogLocale[a.l]} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -71,7 +110,7 @@ const tracking = { gtm: site.gtmId, ga4: site.gtmId ? null : site.ga4Id, pixel: 
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
   <body class="min-h-dvh">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-deep focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-deep focus:px-4 focus:py-2 focus:text-white">{t.skip}</a>
     <Header />
     <main id="main">
       <slot />
@@ -82,10 +121,10 @@ const tracking = { gtm: site.gtmId, ga4: site.gtmId ? null : site.ga4Id, pixel: 
     <!-- Cookie notice: only shown when tracking IDs are configured -->
     {(tracking.gtm || tracking.ga4 || tracking.pixel) && (
       <div id="consent" hidden class="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-xl rounded-2xl glass p-4 sm:bottom-5 sm:p-5">
-        <p class="text-sm text-deep">We use cookies to measure visits and improve our ads. <a href="/privacy" class="underline underline-offset-2">Privacy Policy</a></p>
+        <p class="text-sm text-deep">{t.consent.text} <a href={localePath(lang, '/privacy')} class="underline underline-offset-2">{t.consent.privacy}</a></p>
         <div class="mt-3 flex gap-2">
-          <button class="btn btn-dark min-h-10 text-sm" data-consent="yes">Accept</button>
-          <button class="btn btn-line min-h-10 text-sm" data-consent="no">Decline</button>
+          <button class="btn btn-dark min-h-10 text-sm" data-consent="yes">{t.consent.accept}</button>
+          <button class="btn btn-line min-h-10 text-sm" data-consent="no">{t.consent.decline}</button>
         </div>
       </div>
     )}

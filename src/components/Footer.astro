@@ -3,16 +3,15 @@ import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-mist.png';
 import Icon from './Icon.astro';
 import { site, waLink } from '../config';
-import { useT } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+import { getServices } from '../lib/content';
+import { useT, getLang, localePath } from '../i18n';
 
-const t = useT(Astro.currentLocale);
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
+const L = (p: string) => localePath(lang, p);
 const year = new Date().getFullYear();
-const services = [
-  ['/services/housekeeping', 'Housekeeping'],
-  ['/services/pool-care', 'Pool Care'],
-  ['/services/garden-landscape', 'Garden & Landscape'],
-  ['/services/property-maintenance', 'Property Maintenance'],
-];
+const services = (await getServices(lang)).map((s) => [`/services/${s.id}`, s.data.name]);
 const company = [
   ['/packages', t.nav.packages], ['/how-it-works', t.nav.howItWorks], ['/areas', t.nav.areas],
   ['/about', t.nav.about], ['/faq', t.nav.faq], ['/contact', t.nav.contact],
@@ -29,13 +28,13 @@ const link = 'text-ice/90 transition hover:text-white';
     <div>
       <Image src={logo} alt="" width={44} height={40} class="h-auto w-10" />
       <p class="mt-7 text-[clamp(2.1rem,5.2vw,3.75rem)] leading-[1.02] font-medium tracking-[-0.045em] text-ice">
-        Your property <span class="text-mist/50">in good hands.</span>
+        {t.footer.heading1} <span class="text-mist/50">{t.footer.heading2}</span>
       </p>
-      <p class="mt-4 max-w-md text-mist/70">You enjoy the property. We take care of the rest.</p>
+      <p class="mt-4 max-w-md text-mist/70">{t.footer.sub}</p>
     </div>
     <div class="flex flex-wrap gap-2.5 md:justify-end">
-      <a href="/quote" class="btn btn-white btn-lg" data-track="quote_cta" data-label="footer">Start Your Free Quote <Icon name="arrow" class="arrow" /></a>
-      <a href={waLink()} target="_blank" rel="noopener" class="btn btn-lg text-ice ring-1 ring-mist/35 ring-inset hover:bg-white/10" data-track="whatsapp_click" data-label="footer-cta"><Icon name="chat" />{t.cta.whatsappShort}</a>
+      <a href={L('/quote')} class="btn btn-white btn-lg" data-track="quote_cta" data-label="footer">{t.footer.startQuote} <Icon name="arrow" class="arrow" /></a>
+      <a href={waLink(undefined, lang)} target="_blank" rel="noopener" class="btn btn-lg text-ice ring-1 ring-mist/35 ring-inset hover:bg-white/10" data-track="whatsapp_click" data-label="footer-cta"><Icon name="chat" />{t.cta.whatsappShort}</a>
     </div>
   </div>
 
@@ -43,24 +42,24 @@ const link = 'text-ice/90 transition hover:text-white';
   <div class="wrap relative grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 py-12 md:grid-cols-4">
     <div>
       <p class={head}>{t.nav.services}</p>
-      <ul class="grid gap-2.5">{services.map(([href, label]) => <li><a href={href} class={link}>{label}</a></li>)}</ul>
+      <ul class="grid gap-2.5">{services.map(([href, label]) => <li><a href={L(href)} class={link}>{label}</a></li>)}</ul>
     </div>
     <div>
-      <p class={head}>Company</p>
-      <ul class="grid gap-2.5">{company.map(([href, label]) => <li><a href={href} class={link}>{label}</a></li>)}</ul>
+      <p class={head}>{t.footer.company}</p>
+      <ul class="grid gap-2.5">{company.map(([href, label]) => <li><a href={L(href)} class={link}>{label}</a></li>)}</ul>
     </div>
     <div class="col-span-2 sm:col-span-1">
       <p class={head}>{t.footer.contact}</p>
       <ul class="grid gap-3">
-        <li><a href={waLink()} target="_blank" rel="noopener" class:list={[link, 'inline-flex items-center gap-2']} data-track="whatsapp_click" data-label="footer"><Icon name="chat" class="size-4 shrink-0" />{site.whatsappDisplay}</a></li>
+        <li><a href={waLink(undefined, lang)} target="_blank" rel="noopener" class:list={[link, 'inline-flex items-center gap-2']} data-track="whatsapp_click" data-label="footer"><Icon name="chat" class="size-4 shrink-0" />{site.whatsappDisplay}</a></li>
         <li><a href={`mailto:${site.email}`} class:list={[link, 'inline-flex items-center gap-2']}><Icon name="mail" class="size-4 shrink-0" />{site.email}</a></li>
         <li><a href={site.instagramUrl} target="_blank" rel="noopener" class:list={[link, 'inline-flex items-center gap-2']}><Icon name="instagram" class="size-4 shrink-0" />{site.instagramHandle}</a></li>
       </ul>
     </div>
     <div class="col-span-2 sm:col-span-1">
       <p class={head}>{t.footer.hours}</p>
-      <p class="text-ice">{site.hours}</p>
-      <p class="text-sm text-mist/60">{site.timezone}</p>
+      <p class="text-ice">{t.hours}</p>
+      <p class="text-sm text-mist/60">{t.timezone}</p>
       <p class="mt-1 text-sm text-mist/60">{t.footer.reply}</p>
       <p class:list={[head, 'mt-6 mb-2']}>{t.footer.areas}</p>
       <p class="text-ice">Uluwatu <span class="text-mist/40">·</span> Canggu</p>
@@ -69,12 +68,13 @@ const link = 'text-ice/90 transition hover:text-white';
 
   <!-- Bottom bar -->
   <div class="wrap relative flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-mist/60 md:flex-row md:items-center md:justify-between">
-    <p>© {year} {site.name}. All rights reserved.</p>
-    <div class="flex gap-5">
-      <a href="/privacy" class="hover:text-white">{t.footer.privacy}</a>
-      <a href="/terms" class="hover:text-white">{t.footer.terms}</a>
+    <p>© {year} {site.name}. {t.footer.rights}</p>
+    <div class="flex flex-wrap items-center gap-5">
+      <LangSwitch tone="dark" />
+      <a href={L('/privacy')} class="hover:text-white">{t.footer.privacy}</a>
+      <a href={L('/terms')} class="hover:text-white">{t.footer.terms}</a>
     </div>
-    <p>Website by <a href="https://sreative.id" target="_blank" rel="noopener" class="font-medium text-ice underline-offset-4 hover:underline">sreative.id</a></p>
+    <p>{t.footer.websiteBy} <a href="https://sreative.id" target="_blank" rel="noopener" class="font-medium text-ice underline-offset-4 hover:underline">sreative.id</a></p>
   </div>
 
   <!-- Giant wordmark -->

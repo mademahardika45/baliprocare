@@ -1,10 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
+import { getJobs } from '../lib/content';
 import { rp } from '../config';
-const jobs = (await getCollection('jobs')).sort((a, b) => a.data.order - b.data.order);
+import { getLang, useT } from '../i18n';
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
+const jobs = await getJobs(lang);
 const groups = [
-  { key: 'single', title: 'Single visits', sub: 'No monthly commitment' },
-  { key: 'oneoff', title: 'One-off jobs', sub: 'Priced per job' },
+  { key: 'single', title: t.partials.jobsSingle, sub: t.partials.jobsSingleSub },
+  { key: 'oneoff', title: t.partials.jobsOneoff, sub: t.partials.jobsOneoffSub },
 ] as const;
 ---
 <div class="grid gap-3 lg:grid-cols-2">
@@ -22,7 +25,7 @@ const groups = [
               <p class="text-sm text-muted">{j.data.detail}</p>
             </div>
             <p class="shrink-0 text-right font-medium tracking-tight whitespace-nowrap text-deep">
-              {!j.data.fixed && <span class="text-xs font-normal text-muted">from </span>}{rp(j.data.from)}
+              {!j.data.fixed && <span class="text-xs font-normal text-muted">{t.partials.jobsFrom}</span>}{rp(j.data.from, lang)}
               {j.data.suffix && <span class="block text-xs font-normal text-muted">{j.data.suffix}</span>}
             </p>
           </li>
@@ -31,4 +34,4 @@ const groups = [
     </div>
   ))}
 </div>
-<p class="mt-4 text-sm text-muted">Starting prices for a 1–2 bedroom villa. Final price depends on your property size. AC servicing and pest control through partners, quoted per job.</p>
+<p class="mt-4 text-sm text-muted">{t.partials.jobsNote}</p>

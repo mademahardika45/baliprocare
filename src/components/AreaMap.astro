@@ -1,14 +1,16 @@
 ---
 // OpenStreetMap (via Leaflet) with the service zones from src/content/areas.json
-import { getCollection } from 'astro:content';
+import { getAreas } from '../lib/content';
+import { useT, fill } from '../i18n';
 interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
-const areas = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
+const t = useT(Astro.currentLocale);
+const areas = await getAreas(Astro.currentLocale);
 const zones = areas.map((a) => ({ name: a.data.name, center: a.data.center, radius: a.data.radiusKm * 1000, places: a.data.neighbourhoods }));
 ---
 <figure class:list={['bpc-map relative isolate h-[380px] overflow-hidden rounded-[var(--radius-card)] bg-mist sm:h-[440px]', cls]}>
-  <div class="map-canvas absolute inset-0" data-zones={JSON.stringify(zones)} role="img" aria-label={`Map of Bali showing our service zones: ${zones.map((z) => z.name).join(' and ')}`}></div>
-  <figcaption class="sr-only">Service zones: {zones.map((z) => `${z.name} (${z.places.join(', ')})`).join('; ')}.</figcaption>
+  <div class="map-canvas absolute inset-0" data-zones={JSON.stringify(zones)} role="img" aria-label={fill(t.partials.mapAria, { zones: zones.map((z) => z.name).join(' · ') })}></div>
+  <figcaption class="sr-only">{t.partials.mapCaption}: {zones.map((z) => `${z.name} (${z.places.join(', ')})`).join('; ')}.</figcaption>
 </figure>
 
 <style>

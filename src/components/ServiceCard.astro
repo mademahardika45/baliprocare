@@ -3,13 +3,17 @@
 // All four services use this same look.
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { photo, alts } from '../lib/photos';
-import type { CollectionEntry } from 'astro:content';
+import { photo, altsFor } from '../lib/photos';
+import { getLang, useT, localePath, fill } from '../i18n';
+import type { ServiceEntry } from '../lib/content';
 
-interface Props { service: CollectionEntry<'services'>; delay?: number }
+interface Props { service: ServiceEntry; delay?: number }
 const { service, delay = 0 } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
+const alts = altsFor(lang);
 const s = service.data;
-const href = `/services/${service.id}`;
+const href = localePath(lang, `/services/${service.id}`);
 const sizes = '(min-width:1024px) 25vw, (min-width:640px) 50vw, 90vw';
 ---
 <article
@@ -29,8 +33,8 @@ const sizes = '(min-width:1024px) 25vw, (min-width:640px) 50vw, 90vw';
   </ul>
   <div class="mt-6 flex items-center justify-between">
     <!-- The link only stretches over the card; the button look is on the inner span (a pressed .btn would shrink the click area) -->
-    <a href={href} class="rounded-full after:absolute after:inset-0 after:z-10" aria-label={`Learn more about ${s.name}`}>
-      <span class="btn btn-white min-h-10 shadow-sm group-hover:bg-deep group-hover:text-white">Learn more</span>
+    <a href={href} class="rounded-full after:absolute after:inset-0 after:z-10" aria-label={fill(t.cta.learnMoreAbout, { name: s.name })}>
+      <span class="btn btn-white min-h-10 shadow-sm group-hover:bg-deep group-hover:text-white">{t.cta.learnMore}</span>
     </a>
     <span class="btn-circle shadow-sm group-hover:bg-deep group-hover:text-white"><Icon name="arrow" /></span>
   </div>

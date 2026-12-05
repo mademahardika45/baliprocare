@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { getFaqs } from '../lib/content';
+import { getLang, pick } from '../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const faqs = await getFaqs(lang);
+// Group by the English topic (stable anchors, also for Cyrillic); show the translated topic name.
+const topics = [...new Set(faqs.map((f) => f.topicKey))].map((key) => ({
+  key,
+  label: faqs.find((f) => f.topicKey === key)!.data.topic,
+  anchor: key.toLowerCase().replace(/[^a-z]+/g, '-'),
+}));
+
+const c = pick(lang, {
+  en: {
+    title: 'Villa Care FAQ: Keys, Staff, Pricing',
+    description: 'Answers about keys and security, staff, pricing, payment, service areas and getting started with Bali Property Care. Ask us on WhatsApp.',
+    eyebrow: 'FAQ', h1: 'Questions owners ask.', tone: 'Straight answers.',
+    text: "Keys, staff, pricing and how to start. If your question isn't here, message us on WhatsApp.", topics: 'FAQ topics',
+    ctaChip: 'Still have questions?', ctaTitle: 'Ask us anything', ctaTone: 'on WhatsApp.', ctaText: 'One English-speaking contact. We reply within 24 hours.',
+  },
+  id: {
+    title: 'FAQ Perawatan Villa: Kunci, Staf, Harga',
+    description: 'Jawaban tentang kunci dan keamanan, staf, harga, pembayaran, area layanan, dan cara memulai dengan Bali Property Care. Tanya kami lewat WhatsApp.',
+    eyebrow: 'FAQ', h1: 'Pertanyaan para pemilik.', tone: 'Jawaban lugas.',
+    text: 'Kunci, staf, harga, dan cara memulai. Jika pertanyaan Anda tidak ada di sini, kirim pesan lewat WhatsApp.', topics: 'Topik FAQ',
+    ctaChip: 'Masih ada pertanyaan?', ctaTitle: 'Tanyakan apa saja', ctaTone: 'lewat WhatsApp.', ctaText: 'Satu kontak berbahasa Inggris. Kami membalas dalam 24 jam.',
+  },
+  ru: {
+    title: 'FAQ по уходу за виллой: ключи, персонал, цены',
+    description: 'Ответы о ключах и безопасности, персонале, ценах, оплате, зонах обслуживания и начале работы с Bali Property Care. Спросите нас в WhatsApp.',
+    eyebrow: 'FAQ', h1: 'Вопросы владельцев.', tone: 'Прямые ответы.',
+    text: 'Ключи, персонал, цены и как начать. Если вашего вопроса здесь нет, напишите нам в WhatsApp.', topics: 'Темы FAQ',
+    ctaChip: 'Остались вопросы?', ctaTitle: 'Спрашивайте о чём угодно', ctaTone: 'в WhatsApp.', ctaText: 'Один контакт на английском. Отвечаем в течение 24 часов.',
+  },
+});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: lang,
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.data.q, acceptedAnswer: { '@type': 'Answer', text: f.data.a } })),
+};
+---
+<Layout title={c.title} description={c.description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow={c.eyebrow}
+    title={c.h1}
+    tone2={c.tone}
+    text={c.text}
+    cta="whatsapp"
+    crumbs={[{ href: '/faq', label: c.eyebrow }]}
+  />
+
+  <section class="wrap pb-6">
+    <div class="grid gap-10 lg:grid-cols-[240px_1fr] lg:gap-16">
+      <nav aria-label={c.topics} class="lg:sticky lg:top-28 lg:self-start">
+        <ul class="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
+          {topics.map((tp) => (
+            <li><a href={`#${tp.anchor}`} class="block rounded-full bg-white px-4 py-2 text-[15px] whitespace-nowrap text-deep transition hover:bg-mist">{tp.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="grid gap-14">
+        {topics.map((tp) => (
+          <section id={tp.anchor} class="scroll-mt-28" data-reveal>
+            <h2 class="mb-4 text-2xl tracking-[-0.035em]">{tp.label}</h2>
+            <FaqList items={faqs.filter((f) => f.topicKey === tp.key).map((f) => f.data)} />
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner chip={c.ctaChip} title={c.ctaTitle} tone2={c.ctaTone} primary="whatsapp" image="towels-bench" text={c.ctaText} />
+</Layout>

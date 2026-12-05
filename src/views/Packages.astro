@@ -1,0 +1,186 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import PackageCard from '../components/PackageCard.astro';
+import JobsList from '../components/JobsList.astro';
+import TrustBlocks from '../components/TrustBlocks.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Icon from '../components/Icon.astro';
+import { rp, usd } from '../config';
+import { getPackages } from '../lib/content';
+import { getLang, useT, pick, localePath, fill } from '../i18n';
+
+const lang = getLang(Astro.currentLocale);
+const t = useT(lang);
+const L = (p: string) => localePath(lang, p);
+const packages = await getPackages(lang);
+const byId = Object.fromEntries(packages.map((p) => [p.id, p.data]));
+
+// Comparison table (brief + price list). "–" = not included. ✓ marks (Yes / Included) get a check icon.
+const c = pick(lang, {
+  en: {
+    title: 'Villa Care Packages & Prices in Bali',
+    description: 'Care Basic from Rp 2,000,000/month, Care Plus from Rp 4,650,000/month, Rental Ready from Rp 430,000 per turnover. Free quote for your villa.',
+    eyebrow: 'Packages & Pricing', h1: 'Clear monthly pricing.', tone: 'No surprise bills.', cta: 'Find My Package', crumb: 'Packages',
+    text: "Three packages with 'from' prices. Your final price depends on property size and is confirmed after a short property survey.",
+    idr: 'Prices in IDR. USD shown for reference only (rate ≈ Rp 17,900). Final price depends on your property size.',
+    compareEyebrow: 'Compare', compareTitle: 'What each package', compareTone: 'includes.', caption: 'Package comparison',
+    yes: 'Yes', included: 'Included', price: 'Price', priceFrom: 'From', perMonth: '/ month', perTurnover: '/ turnover',
+    rows: [
+      ['Best for', 'Owners who are away', 'Owners who want a fully managed property', 'Airbnb hosts and managers'],
+      ['Pool care', 'Weekly', 'Twice a week', 'Add-on, single-visit price'],
+      ['Garden care', 'Weekly', 'Weekly', 'Add-on, single-visit price'],
+      ['Housekeeping', '–', 'Twice a week', 'After every check-out'],
+      ['Property check', 'Weekly', 'Weekly', 'On arrival'],
+      ['Linen and towel change', 'Add-on', 'Add-on', 'Included'],
+      ['Restocking supplies', 'Add-on', 'Add-on', 'Included'],
+      ['Photo report on WhatsApp', 'Every visit', 'Every visit', 'Every turnover'],
+      ['Backup staff', 'Yes', 'Yes', 'Yes'],
+    ],
+    note1: 'Final price depends on your property size. Starting prices shown for a 1–2 bedroom villa.', note2: 'Need something different?', note3: 'We build custom plans.',
+    odEyebrow: 'On-demand services', odTitle: 'Priced per visit', odTone: 'or per job.', odText: 'For one-off needs, or to add pool and garden care to Rental Ready.',
+    trustEyebrow: 'Included with every package', trustTitle: 'Built on trust.',
+    ctaChip: 'Not sure which package?', ctaTitle: 'Tell us about your villa.', ctaTone: "We'll recommend one.",
+  },
+  id: {
+    title: 'Paket & Harga Perawatan Villa di Bali',
+    description: 'Care Basic mulai Rp 2.000.000/bulan, Care Plus mulai Rp 4.650.000/bulan, Rental Ready mulai Rp 430.000 per pergantian tamu. Penawaran gratis untuk villa Anda.',
+    eyebrow: 'Paket & Harga', h1: 'Harga bulanan yang jelas.', tone: 'Tanpa tagihan kejutan.', cta: 'Temukan Paket Saya', crumb: 'Paket',
+    text: "Tiga paket dengan harga 'mulai dari'. Harga akhir bergantung pada ukuran properti dan dikonfirmasi setelah survei singkat.",
+    idr: 'Harga dalam Rupiah. USD hanya sebagai acuan (kurs ≈ Rp 17.900). Harga akhir bergantung pada ukuran properti Anda.',
+    compareEyebrow: 'Bandingkan', compareTitle: 'Apa saja isi', compareTone: 'tiap paket.', caption: 'Perbandingan paket',
+    yes: 'Ya', included: 'Termasuk', price: 'Harga', priceFrom: 'Mulai', perMonth: '/ bulan', perTurnover: '/ pergantian tamu',
+    rows: [
+      ['Cocok untuk', 'Pemilik yang sedang jauh', 'Pemilik yang ingin properti dikelola penuh', 'Host Airbnb dan pengelola'],
+      ['Perawatan kolam', 'Mingguan', 'Dua kali seminggu', 'Tambahan, harga per kunjungan'],
+      ['Perawatan taman', 'Mingguan', 'Mingguan', 'Tambahan, harga per kunjungan'],
+      ['Housekeeping', '–', 'Dua kali seminggu', 'Setelah setiap check-out'],
+      ['Pemeriksaan properti', 'Mingguan', 'Mingguan', 'Saat kedatangan tamu'],
+      ['Ganti linen dan handuk', 'Tambahan', 'Tambahan', 'Termasuk'],
+      ['Isi ulang perlengkapan', 'Tambahan', 'Tambahan', 'Termasuk'],
+      ['Laporan foto lewat WhatsApp', 'Setiap kunjungan', 'Setiap kunjungan', 'Setiap pergantian tamu'],
+      ['Staf pengganti', 'Ya', 'Ya', 'Ya'],
+    ],
+    note1: 'Harga akhir bergantung pada ukuran properti Anda. Harga mulai dari untuk villa 1–2 kamar tidur.', note2: 'Butuh yang berbeda?', note3: 'Kami buatkan paket khusus.',
+    odEyebrow: 'Layanan sesuai permintaan', odTitle: 'Harga per kunjungan', odTone: 'atau per pekerjaan.', odText: 'Untuk kebutuhan sekali jalan, atau untuk menambah perawatan kolam dan taman ke Rental Ready.',
+    trustEyebrow: 'Termasuk di setiap paket', trustTitle: 'Dibangun di atas kepercayaan.',
+    ctaChip: 'Belum tahu paket mana?', ctaTitle: 'Ceritakan tentang villa Anda.', ctaTone: 'Kami rekomendasikan satu.',
+  },
+  ru: {
+    title: 'Пакеты и цены на уход за виллой на Бали',
+    description: 'Care Basic от Rp 2 000 000 в месяц, Care Plus от Rp 4 650 000 в месяц, Rental Ready от Rp 430 000 за смену гостей. Бесплатный расчёт для вашей виллы.',
+    eyebrow: 'Пакеты и цены', h1: 'Понятная ежемесячная цена.', tone: 'Без неожиданных счетов.', cta: 'Подобрать пакет', crumb: 'Пакеты',
+    text: 'Три пакета с ценами «от». Итоговая цена зависит от размера объекта и подтверждается после короткого осмотра.',
+    idr: 'Цены в рупиях. Доллары США указаны для справки (курс ≈ Rp 17 900). Итоговая цена зависит от размера объекта.',
+    compareEyebrow: 'Сравнение', compareTitle: 'Что входит', compareTone: 'в каждый пакет.', caption: 'Сравнение пакетов',
+    yes: 'Да', included: 'Включено', price: 'Цена', priceFrom: 'От', perMonth: '/ месяц', perTurnover: '/ смена гостей',
+    rows: [
+      ['Подходит', 'Владельцам, которые в отъезде', 'Владельцам, которым нужно полное управление объектом', 'Хозяевам Airbnb и управляющим'],
+      ['Уход за бассейном', 'Раз в неделю', 'Два раза в неделю', 'Дополнительно, по цене разового визита'],
+      ['Уход за садом', 'Раз в неделю', 'Раз в неделю', 'Дополнительно, по цене разового визита'],
+      ['Уборка', '–', 'Два раза в неделю', 'После каждого выезда гостей'],
+      ['Проверка объекта', 'Раз в неделю', 'Раз в неделю', 'Перед заездом'],
+      ['Смена белья и полотенец', 'Дополнительно', 'Дополнительно', 'Включено'],
+      ['Пополнение расходников', 'Дополнительно', 'Дополнительно', 'Включено'],
+      ['Фотоотчёт в WhatsApp', 'Каждый визит', 'Каждый визит', 'Каждая смена гостей'],
+      ['Подменный персонал', 'Да', 'Да', 'Да'],
+    ],
+    note1: 'Итоговая цена зависит от размера объекта. Цены «от» указаны для виллы с 1–2 спальнями.', note2: 'Нужно что-то другое?', note3: 'Составим индивидуальный план.',
+    odEyebrow: 'Услуги по запросу', odTitle: 'Цена за визит', odTone: 'или за работу.', odText: 'Для разовых задач или чтобы добавить уход за бассейном и садом к Rental Ready.',
+    trustEyebrow: 'Входит в каждый пакет', trustTitle: 'Основано на доверии.',
+    ctaChip: 'Не знаете, какой пакет выбрать?', ctaTitle: 'Расскажите о своей вилле.', ctaTone: 'Мы подскажем подходящий.',
+  },
+});
+
+const ids = ['care-basic', 'care-plus', 'rental-ready'];
+const priceRow = [
+  `${c.priceFrom} ${rp(byId['care-basic'].from, lang)} ${c.perMonth}`,
+  `${c.priceFrom} ${rp(byId['care-plus'].from, lang)} ${c.perMonth}`,
+  `${c.priceFrom} ${rp(byId['rental-ready'].from, lang)} ${c.perTurnover}`,
+];
+---
+<Layout title={c.title} description={c.description}>
+  <PageHero
+    eyebrow={c.eyebrow}
+    title={c.h1}
+    tone2={c.tone}
+    ctaLabel={c.cta}
+    text={c.text}
+    crumbs={[{ href: '/packages', label: c.crumb }]}
+  />
+
+  <section class="wrap pb-20 md:pb-28">
+    <div class="grid gap-3 lg:grid-cols-3">
+      {packages.map((p, i) => <PackageCard pkg={p} delay={i} />)}
+    </div>
+    <p class="mt-5 text-sm text-muted">{c.idr}</p>
+  </section>
+
+  <!-- Comparison -->
+  <section class="wrap pb-20 md:pb-28">
+    <SectionHead eyebrow={c.compareEyebrow} title={c.compareTitle} tone2={c.compareTone} />
+    <div class="card overflow-x-auto p-2 sm:p-4" data-reveal>
+      <table class="w-full min-w-[720px] border-collapse text-left text-[15px]">
+        <caption class="sr-only">{c.caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="w-[28%] p-4 font-normal text-muted"></th>
+            {ids.map((id) => (
+              <th scope="col" class:list={['p-4 align-bottom', id === 'care-plus' && 'rounded-t-2xl bg-mist/60']}>
+                <span class="block text-xl font-medium tracking-[-0.035em] text-deep">{byId[id].name}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {c.rows.map((r) => (
+            <tr class="border-t border-deep/10">
+              <th scope="row" class="p-4 font-medium text-deep">{r[0]}</th>
+              {r.slice(1).map((cell, i) => (
+                <td class:list={['p-4 text-body', ids[i] === 'care-plus' && 'bg-mist/60']}>
+                  {cell === c.yes || cell === c.included ? <span class="inline-flex items-center gap-2"><span class="check"><Icon name="check" /></span>{cell}</span> : cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+          <tr class="border-t border-deep/10">
+            <th scope="row" class="p-4 font-medium text-deep">{c.price}</th>
+            {priceRow.map((p, i) => (
+              <td class:list={['p-4', ids[i] === 'care-plus' && 'bg-mist/60']}>
+                <span class="font-medium text-deep">{p}</span>
+                <span class="block text-sm text-muted">{usd(byId[ids[i]].from, lang)}</span>
+              </td>
+            ))}
+          </tr>
+          <tr>
+            <td class="p-4"></td>
+            {ids.map((id) => (
+              <td class:list={['p-4', id === 'care-plus' && 'rounded-b-2xl bg-mist/60']}>
+                <a href={L(`/quote?package=${id}`)} class:list={['btn w-full', id === 'care-plus' ? 'btn-dark' : 'btn-line']} data-track="package_selected" data-label={id}>{fill(t.partials.choose, { name: byId[id].name })}</a>
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-5 flex flex-col gap-1 text-sm text-muted sm:flex-row sm:justify-between">
+      <p>{c.note1}</p>
+      <p class="font-medium text-deep">{c.note2} <a href={L('/quote?package=custom')} class="underline underline-offset-2">{c.note3}</a></p>
+    </div>
+  </section>
+
+  <section class="wrap pb-20 md:pb-28">
+    <SectionHead eyebrow={c.odEyebrow} title={c.odTitle} tone2={c.odTone} align="split">
+      {c.odText}
+    </SectionHead>
+    <JobsList />
+  </section>
+
+  <section class="wrap pb-6">
+    <SectionHead eyebrow={c.trustEyebrow} title={c.trustTitle} />
+    <TrustBlocks />
+  </section>
+
+  <CtaBanner chip={c.ctaChip} title={c.ctaTitle} tone2={c.ctaTone} primary="whatsapp" image="pool-cabana" />
+</Layout>

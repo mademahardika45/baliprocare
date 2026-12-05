@@ -4,16 +4,29 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { photo } from '../lib/photos';
+import { pick, useT } from '../i18n';
 interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
 
+const t = useT(Astro.currentLocale);
+const c = pick(Astro.currentLocale, {
+  en: { aria: 'Example WhatsApp conversation: Bali Property Care sends a visit report with photos and a note, and the owner replies.',
+    m1: 'Visit complete at your Canggu villa.', m2: 'Pool cleaned and tested, garden tidied.', m3: 'The gate hinge needs oiling. Shall we book it in?',
+    o1: 'Yes please, go ahead. Thank you!', m4: "Done, booked for Friday. We'll send photos after the visit.", o2: "Perfect, so good to know it's handled." },
+  id: { aria: 'Contoh percakapan WhatsApp: Bali Property Care mengirim laporan kunjungan berisi foto dan catatan, lalu pemilik membalas.',
+    m1: 'Kunjungan selesai di villa Anda di Canggu.', m2: 'Kolam sudah dibersihkan dan dites, taman dirapikan.', m3: 'Engsel pagar perlu diberi pelumas. Mau kami jadwalkan?',
+    o1: 'Ya, silakan. Terima kasih!', m4: 'Siap, dijadwalkan hari Jumat. Kami kirim foto setelah kunjungan.', o2: 'Mantap, tenang rasanya tahu semuanya sudah beres.' },
+  ru: { aria: 'Пример переписки в WhatsApp: Bali Property Care присылает отчёт о визите с фото и заметкой, владелец отвечает.',
+    m1: 'Визит на вашей вилле в Чангу завершён.', m2: 'Бассейн вычищен и проверен, сад приведён в порядок.', m3: 'Петли на воротах нужно смазать. Записать на визит?',
+    o1: 'Да, пожалуйста, делайте. Спасибо!', m4: 'Готово, запланировали на пятницу. После визита пришлём фото.', o2: 'Отлично, приятно знать, что всё под контролем.' },
+});
 const time = (m: number) => `10:${String(12 + m).padStart(2, '0')}`;
 ---
-<div class:list={['chat-sim', cls]} role="img" aria-label="Example WhatsApp conversation: Bali Property Care sends a visit report with photos and a note, and the owner replies.">
+<div class:list={['chat-sim', cls]} role="img" aria-label={c.aria}>
   <div class="chat-list">
     <div class="chat-msg in" data-wait="700">
-      <p class="font-medium text-deep">Visit complete at your Canggu villa.</p>
-      <p class="mt-0.5 text-body">Pool cleaned and tested, garden tidied.</p>
+      <p class="font-medium text-deep">{c.m1}</p>
+      <p class="mt-0.5 text-body">{c.m2}</p>
       <span class="chat-time">{time(0)}</span>
     </div>
 
@@ -21,34 +34,34 @@ const time = (m: number) => `10:${String(12 + m).padStart(2, '0')}`;
       <div class="grid grid-cols-2 gap-1">
         <figure class="relative overflow-hidden rounded-xl">
           <Image src={photo('ba-pool-before')} alt="" widths={[240, 360]} sizes="150px" class="h-24 w-full object-cover" />
-          <span class="chip chip-white absolute top-1 left-1 !px-1.5 !py-0 text-[10px]">Before</span>
+          <span class="chip chip-white absolute top-1 left-1 !px-1.5 !py-0 text-[10px]">{t.partials.before}</span>
         </figure>
         <figure class="relative overflow-hidden rounded-xl">
           <Image src={photo('ba-pool-after')} alt="" widths={[240, 360]} sizes="150px" class="h-24 w-full object-cover" />
-          <span class="chip chip-white absolute top-1 left-1 !px-1.5 !py-0 text-[10px]">After</span>
+          <span class="chip chip-white absolute top-1 left-1 !px-1.5 !py-0 text-[10px]">{t.partials.after}</span>
         </figure>
       </div>
       <span class="chat-time">{time(0)}</span>
     </div>
 
     <div class="chat-msg in" data-wait="1200">
-      <p class="flex items-center gap-1 text-xs font-medium text-sea-deep"><Icon name="alert" class="size-3.5" />Needs your attention</p>
-      <p class="mt-0.5 text-body">The gate hinge needs oiling. Shall we book it in?</p>
+      <p class="flex items-center gap-1 text-xs font-medium text-sea-deep"><Icon name="alert" class="size-3.5" />{t.partials.needsAttention}</p>
+      <p class="mt-0.5 text-body">{c.m3}</p>
       <span class="chat-time">{time(1)}</span>
     </div>
 
     <div class="chat-msg out" data-wait="1900">
-      <p class="text-deep">Yes please, go ahead. Thank you!</p>
+      <p class="text-deep">{c.o1}</p>
       <span class="chat-time">{time(3)} <Icon name="sent" class="inline size-3.5 text-sea" /></span>
     </div>
 
     <div class="chat-msg in" data-wait="1300">
-      <p class="text-body">Done, booked for Friday. We'll send photos after the visit.</p>
+      <p class="text-body">{c.m4}</p>
       <span class="chat-time">{time(3)}</span>
     </div>
 
     <div class="chat-msg out" data-wait="1500">
-      <p class="text-deep">Perfect, so good to know it's handled.</p>
+      <p class="text-deep">{c.o2}</p>
       <span class="chat-time">{time(4)} <Icon name="sent" class="inline size-3.5 text-sea" /></span>
     </div>
 
