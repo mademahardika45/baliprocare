@@ -24,16 +24,35 @@
     "summary": "Rice-field villas, family homes and guesthouses along the west coast.",
     "neighbourhoods": [
       "Berawa",
-      "Pererenan",
       "Batu Bolong",
       "Echo Beach"
     ],
     "response": "Reply within 24 hours. Dedicated Canggu crew.",
-    "photo": "pool-lush",
+    "photo": "villa-pool",
     "center": [
-      -8.6534,
-      115.1291
+      -8.656,
+      115.132
     ],
-    "radiusKm": 3.4
+    "radiusKm": 2.5
+  },
+  {
+    "id": "tabanan",
+    "order": 3,
+    "name": "Tabanan",
+    "summary": "Rice-field villas and quiet family homes between Pererenan and Tanah Lot.",
+    "neighbourhoods": [
+      "Pererenan",
+      "Cemagi",
+      "Kedungu",
+      "Nyanyi",
+      "Tanah Lot"
+    ],
+    "response": "Reply within 24 hours. Dedicated Tabanan crew.",
+    "photo": "pool-garden",
+    "center": [
+      -8.63,
+      115.105
+    ],
+    "radiusKm": 3.1
   }
 ]

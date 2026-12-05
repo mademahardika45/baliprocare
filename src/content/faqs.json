@@ -10,7 +10,7 @@
   { "id": "pricing", "order": 9, "topic": "Pricing and payment", "q": "How is pricing set?", "a": "By property size (bedrooms, pool and garden) and how often you need us. We confirm the final price after a short property survey." },
   { "id": "payment", "order": 10, "topic": "Pricing and payment", "q": "How do I pay?", "a": "Payment methods will be confirmed in your service agreement.", "tbd": true },
   { "id": "contract", "order": 11, "topic": "Pricing and payment", "q": "Is there a contract or minimum period?", "a": "Every client gets clear written terms before we start.", "tbd": true },
-  { "id": "areas", "order": 12, "topic": "Areas", "q": "Which areas do you cover?", "a": "Uluwatu and Canggu. Each zone has its own crew." },
+  { "id": "areas", "order": 12, "topic": "Areas", "q": "Which areas do you cover?", "a": "Uluwatu, Canggu and Tabanan (including Pererenan). Each zone has its own crew." },
   { "id": "more-areas", "order": 13, "topic": "Areas", "q": "Do you plan to add more areas?", "a": "Yes, over time. If your property is somewhere else, tell us where and we'll let you know if we can help." },
   { "id": "start", "order": 14, "topic": "Start", "q": "How fast can we start?", "a": "Usually soon after the property visit, once we have agreed your plan.", "tbd": true },
   { "id": "after-quote", "order": 15, "topic": "Start", "q": "What happens after I send a quote request?", "a": "We reply on WhatsApp within 24 hours, arrange a short property visit, agree a plan and price, and then your team starts." }

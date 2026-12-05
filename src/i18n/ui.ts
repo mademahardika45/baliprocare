@@ -1,7 +1,7 @@
 // Shared interface strings (navigation, buttons, footer, cookie notice) in every language.
 // Page copy lives next to each page in src/views/*.astro; this file holds only what is shared.
 const en = {
-  announcement: ['Housekeeping, pool care, garden & maintenance for villas in Uluwatu & Canggu', 'We reply within 24 hours on WhatsApp'],
+  announcement: ['Housekeeping, pool care, garden & maintenance for villas in Uluwatu, Canggu & Tabanan', 'We reply within 24 hours on WhatsApp'],
   skip: 'Skip to content',
   home: 'Home',
   hours: '7am – 10pm',
@@ -109,7 +109,7 @@ const en = {
 };
 
 const id: typeof en = {
-  announcement: ['Housekeeping, perawatan kolam, taman & pemeliharaan villa di Uluwatu & Canggu', 'Kami membalas dalam 24 jam di WhatsApp'],
+  announcement: ['Housekeeping, perawatan kolam, taman & pemeliharaan villa di Uluwatu, Canggu & Tabanan', 'Kami membalas dalam 24 jam di WhatsApp'],
   skip: 'Langsung ke konten',
   home: 'Beranda',
   hours: '07.00 – 22.00',
@@ -217,7 +217,7 @@ const id: typeof en = {
 };
 
 const ru: typeof en = {
-  announcement: ['Уборка, уход за бассейном, садом и обслуживание вилл в Улувату и Чангу', 'Отвечаем в WhatsApp в течение 24 часов'],
+  announcement: ['Уборка, уход за бассейном, садом и обслуживание вилл в Улувату, Чангу и Табанане', 'Отвечаем в WhatsApp в течение 24 часов'],
   skip: 'Перейти к содержимому',
   home: 'Главная',
   hours: '07:00 – 22:00',

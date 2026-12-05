@@ -23,7 +23,7 @@ export const site = {
   email: CONTACT_EMAIL,
   hours: '7am – 10pm',
   timezone: 'Bali time (WITA)',
-  areas: ['Uluwatu', 'Canggu'],
+  areas: ['Uluwatu', 'Canggu', 'Tabanan'],
   gtmId: GTM_ID || null,
   ga4Id: GA4_ID ?? null,
   metaPixelId: META_PIXEL_ID ?? null,

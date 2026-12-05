@@ -4,13 +4,14 @@ import logo from '../assets/brand/logo-mist.png';
 import Icon from './Icon.astro';
 import { site, waLink } from '../config';
 import LangSwitch from './LangSwitch.astro';
-import { getServices } from '../lib/content';
+import { getServices, getAreas } from '../lib/content';
 import { useT, getLang, localePath } from '../i18n';
 
 const lang = getLang(Astro.currentLocale);
 const t = useT(lang);
 const L = (p: string) => localePath(lang, p);
 const year = new Date().getFullYear();
+const areaNames = (await getAreas(lang)).map((a) => a.data.name);
 const services = (await getServices(lang)).map((s) => [`/services/${s.id}`, s.data.name]);
 const company = [
   ['/packages', t.nav.packages], ['/how-it-works', t.nav.howItWorks], ['/areas', t.nav.areas],
@@ -62,7 +63,7 @@ const link = 'text-ice/90 transition hover:text-white';
       <p class="text-sm text-mist/60">{t.timezone}</p>
       <p class="mt-1 text-sm text-mist/60">{t.footer.reply}</p>
       <p class:list={[head, 'mt-6 mb-2']}>{t.footer.areas}</p>
-      <p class="text-ice">Uluwatu <span class="text-mist/40">·</span> Canggu</p>
+      <p class="text-ice">{areaNames.map((n, i) => <>{i > 0 && <span class="text-mist/40"> · </span>}{n}</>)}</p>
     </div>
   </div>
 
@@ -70,7 +71,7 @@ const link = 'text-ice/90 transition hover:text-white';
   <div class="wrap relative flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-mist/60 md:flex-row md:items-center md:justify-between">
     <p>© {year} {site.name}. {t.footer.rights}</p>
     <div class="flex flex-wrap items-center gap-5">
-      <LangSwitch tone="dark" />
+      <LangSwitch variant="row" tone="dark" />
       <a href={L('/privacy')} class="hover:text-white">{t.footer.privacy}</a>
       <a href={L('/terms')} class="hover:text-white">{t.footer.terms}</a>
     </div>

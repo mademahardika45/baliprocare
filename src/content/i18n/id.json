@@ -5,110 +5,344 @@
       "tagline": "Ruang bersih, hidup lebih nyaman.",
       "promise": "Villa yang segar dan rapi setiap kali Anda atau tamu Anda masuk.",
       "opening": "Villa Anda segar, rapi, dan siap menyambut tamu bahkan sebelum Anda sempat memikirkannya.",
-      "bullets": ["Pembersihan harian atau rutin", "Ganti sprei dan handuk", "Persiapan villa sebelum kedatangan"],
-      "included": ["Pembersihan harian atau rutin", "Persiapan kamar dan villa", "Ganti sprei dan handuk", "Detail kamar mandi dan dapur", "Pengisian ulang perlengkapan dasar", "Jadwal fleksibel"],
-      "frequencies": ["Harian", "2–3 kali seminggu", "Mingguan", "Saat kedatangan", "Setelah check-out"],
-      "faqs": [
-        { "q": "Apakah saya harus ada di rumah?", "a": "Tidak. Staf kontrak kami dapat memegang kunci Anda dan bekerja sesuai jadwal yang disepakati saat Anda bepergian. Anda menerima laporan foto setelah setiap kunjungan." },
-        { "q": "Siapa yang menyediakan bahan pembersih?", "a": "Kami membawa peralatan dan bahan pembersih dasar sendiri." },
-        { "q": "Bisakah saya mengubah jadwal?", "a": "Bisa. Kirim pesan ke kontak Anda di WhatsApp dan kami akan menyesuaikan rencananya." }
+      "bullets": [
+        "Pembersihan harian atau rutin",
+        "Ganti sprei dan handuk",
+        "Persiapan villa sebelum kedatangan"
       ],
-      "seoTitle": "Housekeeping Villa di Uluwatu & Canggu",
+      "included": [
+        "Pembersihan harian atau rutin",
+        "Persiapan kamar dan villa",
+        "Ganti sprei dan handuk",
+        "Detail kamar mandi dan dapur",
+        "Pengisian ulang perlengkapan dasar",
+        "Jadwal fleksibel"
+      ],
+      "frequencies": [
+        "Harian",
+        "2–3 kali seminggu",
+        "Mingguan",
+        "Saat kedatangan",
+        "Setelah check-out"
+      ],
+      "faqs": [
+        {
+          "q": "Apakah saya harus ada di rumah?",
+          "a": "Tidak. Staf kontrak kami dapat memegang kunci Anda dan bekerja sesuai jadwal yang disepakati saat Anda bepergian. Anda menerima laporan foto setelah setiap kunjungan."
+        },
+        {
+          "q": "Siapa yang menyediakan bahan pembersih?",
+          "a": "Kami membawa peralatan dan bahan pembersih dasar sendiri."
+        },
+        {
+          "q": "Bisakah saya mengubah jadwal?",
+          "a": "Bisa. Kirim pesan ke kontak Anda di WhatsApp dan kami akan menyesuaikan rencananya."
+        }
+      ],
+      "seoTitle": "Housekeeping Villa di Uluwatu, Canggu & Tabanan",
       "seoDescription": "Pembersihan villa rutin, ganti sprei, dan persiapan tamu di Uluwatu & Canggu, dengan laporan foto setiap kunjungan. Minta penawaran.",
       "cta": "Rencanakan Housekeeping Saya",
-      "report": { "title": "Villa siap untuk tamu", "note": "Tempat tidur dirapikan, kamar mandi bersih, handuk baru terpasang. Semuanya siap." }
+      "report": {
+        "title": "Villa siap untuk tamu",
+        "note": "Tempat tidur dirapikan, kamar mandi bersih, handuk baru terpasang. Semuanya siap."
+      }
     },
     "pool-care": {
       "name": "Perawatan Kolam",
       "tagline": "Jernih kristal, selalu.",
       "promise": "Kolam yang bersih dan aman, diuji dan dirawat sesuai jadwal.",
       "opening": "Kolam Anda bersih dan aman bahkan sebelum Anda sempat memikirkannya.",
-      "bullets": ["Uji dan perawatan air", "Menyaring dan menyikat", "Cek pompa dan filter"],
-      "included": ["Pembersihan dan perawatan kolam", "Uji dan perawatan air", "Pengecekan peralatan (pompa, filter)", "Menyaring dan menyikat", "Menjaga kolam tetap aman dan bersih"],
-      "frequencies": ["Mingguan", "Dua kali seminggu", "Pembersihan total sekali jalan"],
-      "faqs": [
-        { "q": "Seberapa sering kolam saya perlu dibersihkan?", "a": "Seminggu sekali cocok untuk kebanyakan villa. Dua kali seminggu membantu saat musim hujan atau ketika villa ramai tamu." },
-        { "q": "Siapa yang menyediakan bahan kimia kolam?", "a": "Bahan kimia kolam sudah termasuk dalam kunjungan perawatan kolam kami." },
-        { "q": "Kolam saya hijau. Bisa diperbaiki?", "a": "Bisa. Pemulihan kolam sekali jalan akan mengembalikannya, lalu perawatan rutin menjaganya tetap jernih." }
+      "bullets": [
+        "Uji dan perawatan air",
+        "Menyaring dan menyikat",
+        "Cek pompa dan filter"
       ],
-      "seoTitle": "Pembersihan Kolam di Canggu & Uluwatu",
-      "seoDescription": "Pembersihan kolam villa, uji air, dan pengecekan peralatan di Canggu & Uluwatu. Perawatan mingguan atau dua kali seminggu dengan laporan foto. Minta penawaran.",
+      "included": [
+        "Pembersihan dan perawatan kolam",
+        "Uji dan perawatan air",
+        "Pengecekan peralatan (pompa, filter)",
+        "Menyaring dan menyikat",
+        "Menjaga kolam tetap aman dan bersih"
+      ],
+      "frequencies": [
+        "Mingguan",
+        "Dua kali seminggu",
+        "Pembersihan total sekali jalan"
+      ],
+      "faqs": [
+        {
+          "q": "Seberapa sering kolam saya perlu dibersihkan?",
+          "a": "Seminggu sekali cocok untuk kebanyakan villa. Dua kali seminggu membantu saat musim hujan atau ketika villa ramai tamu."
+        },
+        {
+          "q": "Siapa yang menyediakan bahan kimia kolam?",
+          "a": "Bahan kimia kolam sudah termasuk dalam kunjungan perawatan kolam kami."
+        },
+        {
+          "q": "Kolam saya hijau. Bisa diperbaiki?",
+          "a": "Bisa. Pemulihan kolam sekali jalan akan mengembalikannya, lalu perawatan rutin menjaganya tetap jernih."
+        }
+      ],
+      "seoTitle": "Pembersihan Kolam di Canggu, Uluwatu & Tabanan",
+      "seoDescription": "Pembersihan kolam villa, uji air, dan pengecekan peralatan di Canggu, Uluwatu & Tabanan. Perawatan mingguan atau dua kali seminggu dengan laporan foto.",
       "cta": "Rencanakan Perawatan Kolam Saya",
-      "report": { "title": "Kolam dibersihkan dan diuji", "note": "Disaring, disikat, dan pH diseimbangkan. Pompa dan filter diperiksa." }
+      "report": {
+        "title": "Kolam dibersihkan dan diuji",
+        "note": "Disaring, disikat, dan pH diseimbangkan. Pompa dan filter diperiksa."
+      }
     },
     "garden-landscape": {
       "name": "Taman & Lanskap",
       "tagline": "Ruang hijau, suasana lebih segar.",
       "promise": "Taman tropis yang rapi dan sehat sepanjang tahun.",
       "opening": "Taman Anda tetap hijau dan rapi, di musim kemarau maupun hujan.",
-      "bullets": ["Memotong rumput", "Perawatan dan pemangkasan tanaman", "Pembersihan musiman"],
-      "included": ["Pemeliharaan taman", "Memotong rumput", "Perawatan dan pemangkasan tanaman", "Pembersihan musiman", "Pengangkutan sampah taman"],
-      "frequencies": ["Mingguan", "Dua mingguan", "Bulanan", "Musiman"],
+      "bullets": [
+        "Memotong rumput",
+        "Perawatan dan pemangkasan tanaman",
+        "Pembersihan musiman"
+      ],
+      "included": [
+        "Pemeliharaan taman",
+        "Memotong rumput",
+        "Perawatan dan pemangkasan tanaman",
+        "Pembersihan musiman",
+        "Pengangkutan sampah taman"
+      ],
+      "frequencies": [
+        "Mingguan",
+        "Dua mingguan",
+        "Bulanan",
+        "Musiman"
+      ],
       "faqs": [
-        { "q": "Apakah sampah taman diangkut?", "a": "Ya. Pengangkutan sampah termasuk dalam setiap kunjungan taman." },
-        { "q": "Bisakah Anda merawat taman yang luas?", "a": "Bisa. Harga bergantung pada luas taman, jadi beri tahu kira-kira seberapa luas di formulir penawaran." },
-        { "q": "Apakah saya perlu menyediakan peralatan?", "a": "Tidak. Kami membawa peralatan sendiri." }
+        {
+          "q": "Apakah sampah taman diangkut?",
+          "a": "Ya. Pengangkutan sampah termasuk dalam setiap kunjungan taman."
+        },
+        {
+          "q": "Bisakah Anda merawat taman yang luas?",
+          "a": "Bisa. Harga bergantung pada luas taman, jadi beri tahu kira-kira seberapa luas di formulir penawaran."
+        },
+        {
+          "q": "Apakah saya perlu menyediakan peralatan?",
+          "a": "Tidak. Kami membawa peralatan sendiri."
+        }
       ],
       "seoTitle": "Perawatan Taman & Lanskap di Bali",
-      "seoDescription": "Pemotongan rumput, perawatan tanaman, pemangkasan, dan pembersihan musiman untuk taman villa di Uluwatu & Canggu, dengan laporan foto. Minta penawaran.",
+      "seoDescription": "Pemotongan rumput, perawatan tanaman, pemangkasan, dan pembersihan musiman untuk taman villa di Uluwatu & Canggu, dengan laporan foto.",
       "cta": "Rencanakan Perawatan Taman Saya",
-      "report": { "title": "Taman beres untuk minggu ini", "note": "Rumput dipotong, pagar tanaman dipangkas, daun dibersihkan dan diangkut." }
+      "report": {
+        "title": "Taman beres untuk minggu ini",
+        "note": "Rumput dipotong, pagar tanaman dipangkas, daun dibersihkan dan diangkut."
+      }
     },
     "property-maintenance": {
       "name": "Pemeliharaan Properti",
       "tagline": "Semua berfungsi, tanpa repot.",
       "promise": "Pengecekan rutin dan perbaikan kecil, sebelum menjadi masalah besar.",
       "opening": "Semua di villa Anda tetap berfungsi, dan Anda tahu ada masalah sebelum membesar.",
-      "bullets": ["Pengecekan rutin", "Perbaikan kecil dan touch-up", "Mitra AC, hama, dan pengecatan"],
-      "included": ["Perbaikan umum", "Pengecekan rutin (pipa, listrik, AC, kunci)", "Perbaikan kecil dan touch-up", "Koordinasi spesialis (AC, pengendalian hama, pengecatan)"],
-      "frequencies": ["Pengecekan bulanan", "Sesuai permintaan", "Panggilan darurat"],
-      "faqs": [
-        { "q": "Perbaikan apa saja yang Anda kerjakan?", "a": "Perbaikan kecil dan touch-up kami kerjakan sendiri. Untuk servis AC, pengendalian hama, dan pengecatan, kami mengoordinasikan spesialis terpercaya dan terus memberi kabar kepada Anda." },
-        { "q": "Bagaimana biaya perbaikan dihitung?", "a": "Biaya panggilan perbaikan kecil mulai dari Rp 135.000, bahan dihitung terpisah. Kami beri tahu biayanya sebelum mulai." },
-        { "q": "Bagaimana kalau ada keadaan darurat?", "a": "Klien kami dapat menghubungi kontak piket kami di WhatsApp untuk masalah mendesak." }
+      "bullets": [
+        "Pengecekan rutin",
+        "Perbaikan kecil dan touch-up",
+        "Mitra AC, hama, dan pengecatan"
       ],
-      "seoTitle": "Pemeliharaan Villa di Uluwatu & Canggu",
-      "seoDescription": "Pengecekan properti rutin, perbaikan kecil, dan koordinasi spesialis untuk villa di Uluwatu & Canggu. Laporan foto. Minta penawaran.",
+      "included": [
+        "Perbaikan umum",
+        "Pengecekan rutin (pipa, listrik, AC, kunci)",
+        "Perbaikan kecil dan touch-up",
+        "Koordinasi spesialis (AC, pengendalian hama, pengecatan)"
+      ],
+      "frequencies": [
+        "Pengecekan bulanan",
+        "Sesuai permintaan",
+        "Panggilan darurat"
+      ],
+      "faqs": [
+        {
+          "q": "Perbaikan apa saja yang Anda kerjakan?",
+          "a": "Perbaikan kecil dan touch-up kami kerjakan sendiri. Untuk servis AC, pengendalian hama, dan pengecatan, kami mengoordinasikan spesialis terpercaya dan terus memberi kabar kepada Anda."
+        },
+        {
+          "q": "Bagaimana biaya perbaikan dihitung?",
+          "a": "Biaya panggilan perbaikan kecil mulai dari Rp 135.000, bahan dihitung terpisah. Kami beri tahu biayanya sebelum mulai."
+        },
+        {
+          "q": "Bagaimana kalau ada keadaan darurat?",
+          "a": "Klien kami dapat menghubungi kontak piket kami di WhatsApp untuk masalah mendesak."
+        }
+      ],
+      "seoTitle": "Pemeliharaan Villa di Uluwatu, Canggu & Tabanan",
+      "seoDescription": "Pengecekan properti rutin, perbaikan kecil, dan koordinasi spesialis untuk villa di Uluwatu, Canggu & Tabanan. Laporan foto. Minta penawaran.",
       "cta": "Rencanakan Pemeliharaan Saya",
-      "report": { "title": "Pengecekan bulanan selesai", "note": "Kunci pintu depan diperbaiki dan filter AC dibersihkan.", "attention": "Engsel pagar perlu diberi pelumas. Kami akan jadwalkan kecuali Anda minta lain." }
+      "report": {
+        "title": "Pengecekan bulanan selesai",
+        "note": "Kunci pintu depan diperbaiki dan filter AC dibersihkan.",
+        "attention": "Engsel pagar perlu diberi pelumas. Kami akan jadwalkan kecuali Anda minta lain."
+      }
     }
   },
   "packages": {
-    "care-basic": { "bestFor": "Untuk pemilik yang sedang bepergian", "includes": ["Perawatan kolam mingguan", "Perawatan taman mingguan", "Pengecekan properti mingguan", "Laporan foto setiap kunjungan"] },
-    "care-plus": { "bestFor": "Untuk properti yang dikelola penuh", "includes": ["Semua di Care Basic", "Perawatan kolam dua kali seminggu", "Housekeeping dua kali seminggu", "Laporan foto setiap kunjungan"] },
-    "rental-ready": { "bestFor": "Untuk host Airbnb dan pengelola", "includes": ["Pembersihan setelah setiap check-out", "Ganti sprei", "Pengisian perlengkapan dasar", "Pengecekan saat kedatangan"], "note": "Kolam dan taman dengan harga kunjungan satuan." }
+    "care-basic": {
+      "bestFor": "Untuk pemilik yang sedang bepergian",
+      "includes": [
+        "Perawatan kolam mingguan",
+        "Perawatan taman mingguan",
+        "Pengecekan properti mingguan",
+        "Laporan foto setiap kunjungan"
+      ]
+    },
+    "care-plus": {
+      "bestFor": "Untuk properti yang dikelola penuh",
+      "includes": [
+        "Semua di Care Basic",
+        "Perawatan kolam dua kali seminggu",
+        "Housekeeping dua kali seminggu",
+        "Laporan foto setiap kunjungan"
+      ]
+    },
+    "rental-ready": {
+      "bestFor": "Untuk host Airbnb dan pengelola",
+      "includes": [
+        "Pembersihan setelah setiap check-out",
+        "Ganti sprei",
+        "Pengisian perlengkapan dasar",
+        "Pengecekan saat kedatangan"
+      ],
+      "note": "Kolam dan taman dengan harga kunjungan satuan."
+    }
   },
   "jobs": {
-    "housekeeping-visit": { "name": "Kunjungan housekeeping", "detail": "Pembersihan dan perapian rutin." },
-    "pool-visit": { "name": "Kunjungan perawatan kolam", "detail": "Pembersihan, uji dan perawatan air, pengecekan peralatan." },
-    "garden-visit": { "name": "Kunjungan perawatan taman", "detail": "Rumput, tanaman, pemangkasan, dan pembersihan." },
-    "property-check": { "name": "Pengecekan properti", "detail": "Keliling properti, laporan, dan foto." },
-    "deep-clean": { "name": "Pembersihan total", "detail": "Pembersihan detail dari atas sampai bawah." },
-    "pre-arrival": { "name": "Persiapan sebelum kedatangan", "detail": "Villa siap sebelum Anda atau tamu Anda tiba." },
-    "post-renovation": { "name": "Pembersihan pasca-renovasi", "detail": "Debu, cat, dan sisa bangunan dibersihkan." },
-    "pool-restoration": { "name": "Pemulihan kolam", "detail": "Mengembalikan kolam yang hijau atau keruh." },
-    "garden-restoration": { "name": "Pemulihan taman", "detail": "Taman yang tak terurus dikembalikan rapi." },
-    "repair-callout": { "name": "Panggilan perbaikan kecil", "detail": "Biaya panggilan. Bahan dihitung terpisah.", "suffix": "+ bahan" }
+    "housekeeping-visit": {
+      "name": "Kunjungan housekeeping",
+      "detail": "Pembersihan dan perapian rutin."
+    },
+    "pool-visit": {
+      "name": "Kunjungan perawatan kolam",
+      "detail": "Pembersihan, uji dan perawatan air, pengecekan peralatan."
+    },
+    "garden-visit": {
+      "name": "Kunjungan perawatan taman",
+      "detail": "Rumput, tanaman, pemangkasan, dan pembersihan."
+    },
+    "property-check": {
+      "name": "Pengecekan properti",
+      "detail": "Keliling properti, laporan, dan foto."
+    },
+    "deep-clean": {
+      "name": "Pembersihan total",
+      "detail": "Pembersihan detail dari atas sampai bawah."
+    },
+    "pre-arrival": {
+      "name": "Persiapan sebelum kedatangan",
+      "detail": "Villa siap sebelum Anda atau tamu Anda tiba."
+    },
+    "post-renovation": {
+      "name": "Pembersihan pasca-renovasi",
+      "detail": "Debu, cat, dan sisa bangunan dibersihkan."
+    },
+    "pool-restoration": {
+      "name": "Pemulihan kolam",
+      "detail": "Mengembalikan kolam yang hijau atau keruh."
+    },
+    "garden-restoration": {
+      "name": "Pemulihan taman",
+      "detail": "Taman yang tak terurus dikembalikan rapi."
+    },
+    "repair-callout": {
+      "name": "Panggilan perbaikan kecil",
+      "detail": "Biaya panggilan. Bahan dihitung terpisah.",
+      "suffix": "+ bahan"
+    }
   },
   "areas": {
-    "uluwatu": { "summary": "Semenanjung Bukit: villa di tebing, pemandangan laut, dan rumah sewa yang ramai.", "response": "Balasan dalam 24 jam. Tim khusus Uluwatu." },
-    "canggu": { "summary": "Villa di tengah sawah, rumah keluarga, dan guesthouse di sepanjang pantai barat.", "response": "Balasan dalam 24 jam. Tim khusus Canggu." }
+    "uluwatu": {
+      "summary": "Semenanjung Bukit: villa di tebing, pemandangan laut, dan rumah sewa yang ramai.",
+      "response": "Balasan dalam 24 jam. Tim khusus Uluwatu."
+    },
+    "canggu": {
+      "summary": "Villa di tengah sawah, rumah keluarga, dan guesthouse di sepanjang pantai barat.",
+      "response": "Balasan dalam 24 jam. Tim khusus Canggu."
+    },
+    "tabanan": {
+      "summary": "Villa di area persawahan dan rumah keluarga yang tenang antara Pererenan dan Tanah Lot.",
+      "response": "Balasan dalam 24 jam. Tim khusus Tabanan."
+    }
   },
   "faqs": {
-    "keys": { "topic": "Akses dan keamanan", "q": "Siapa yang memegang kunci saya?", "a": "Hanya staf kontrak kami yang memegang kunci villa. Kunci dicatat dan disimpan dengan aman. Freelancer tidak pernah memegang kunci dan selalu didampingi." },
-    "home": { "topic": "Akses dan keamanan", "q": "Apakah saya harus ada di rumah?", "a": "Tidak. Kebanyakan pemilik kami tidak ada di rumah. Kami bekerja sesuai jadwal yang disepakati dan mengirim laporan foto setelah setiap kunjungan." },
-    "abroad": { "topic": "Akses dan keamanan", "q": "Bagaimana kalau saya di luar negeri?", "a": "Justru untuk itulah kami ada. Satu kontak berbahasa Inggris memberi Anda kabar di WhatsApp, dengan foto setelah setiap kunjungan." },
-    "supplies": { "topic": "Layanan", "q": "Apakah Anda membawa perlengkapan dan peralatan?", "a": "Kami membawa peralatan dan bahan pembersih dasar sendiri. Bahan kimia kolam sudah termasuk dalam kunjungan perawatan kolam." },
-    "schedule": { "topic": "Layanan", "q": "Bisakah saya mengubah jadwal?", "a": "Bisa. Kirim pesan ke kontak Anda di WhatsApp dan kami akan menyesuaikan rencananya." },
-    "missed": { "topic": "Layanan", "q": "Bagaimana kalau ada kunjungan yang terlewat?", "a": "Jika anggota tim sakit atau berhalangan, kami kirim staf pengganti sehingga kunjungan tetap berjalan." },
-    "trained": { "topic": "Staf", "q": "Apakah staf Anda terlatih dan diperiksa?", "a": "Ya. Kami memeriksa KTP dan referensi, dan setiap anggota tim dilatih dengan daftar periksa kunjungan kami." },
-    "problem": { "topic": "Staf", "q": "Siapa yang saya hubungi jika ada masalah?", "a": "Kontak tunggal Anda, di WhatsApp. Kami membalas dalam 24 jam." },
-    "pricing": { "topic": "Harga dan pembayaran", "q": "Bagaimana harga ditentukan?", "a": "Berdasarkan ukuran properti (kamar tidur, kolam, dan taman) dan seberapa sering Anda membutuhkan kami. Kami konfirmasi harga akhir setelah survei properti singkat." },
-    "payment": { "topic": "Harga dan pembayaran", "q": "Bagaimana cara membayar?", "a": "Metode pembayaran akan dikonfirmasi dalam perjanjian layanan Anda." },
-    "contract": { "topic": "Harga dan pembayaran", "q": "Apakah ada kontrak atau masa minimum?", "a": "Setiap klien mendapat syarat tertulis yang jelas sebelum kami mulai." },
-    "areas": { "topic": "Area", "q": "Area mana saja yang Anda layani?", "a": "Uluwatu dan Canggu. Setiap zona punya tim sendiri." },
-    "more-areas": { "topic": "Area", "q": "Apakah Anda berencana menambah area?", "a": "Ya, bertahap. Jika properti Anda di tempat lain, beri tahu kami lokasinya dan kami akan kabari apakah kami bisa membantu." },
-    "start": { "topic": "Memulai", "q": "Seberapa cepat kita bisa mulai?", "a": "Biasanya segera setelah kunjungan ke properti, begitu rencana Anda disepakati." },
-    "after-quote": { "topic": "Memulai", "q": "Apa yang terjadi setelah saya mengirim permintaan penawaran?", "a": "Kami membalas di WhatsApp dalam 24 jam, mengatur kunjungan singkat ke properti, menyepakati rencana dan harga, lalu tim Anda mulai bekerja." }
+    "keys": {
+      "topic": "Akses dan keamanan",
+      "q": "Siapa yang memegang kunci saya?",
+      "a": "Hanya staf kontrak kami yang memegang kunci villa. Kunci dicatat dan disimpan dengan aman. Freelancer tidak pernah memegang kunci dan selalu didampingi."
+    },
+    "home": {
+      "topic": "Akses dan keamanan",
+      "q": "Apakah saya harus ada di rumah?",
+      "a": "Tidak. Kebanyakan pemilik kami tidak ada di rumah. Kami bekerja sesuai jadwal yang disepakati dan mengirim laporan foto setelah setiap kunjungan."
+    },
+    "abroad": {
+      "topic": "Akses dan keamanan",
+      "q": "Bagaimana kalau saya di luar negeri?",
+      "a": "Justru untuk itulah kami ada. Satu kontak berbahasa Inggris memberi Anda kabar di WhatsApp, dengan foto setelah setiap kunjungan."
+    },
+    "supplies": {
+      "topic": "Layanan",
+      "q": "Apakah Anda membawa perlengkapan dan peralatan?",
+      "a": "Kami membawa peralatan dan bahan pembersih dasar sendiri. Bahan kimia kolam sudah termasuk dalam kunjungan perawatan kolam."
+    },
+    "schedule": {
+      "topic": "Layanan",
+      "q": "Bisakah saya mengubah jadwal?",
+      "a": "Bisa. Kirim pesan ke kontak Anda di WhatsApp dan kami akan menyesuaikan rencananya."
+    },
+    "missed": {
+      "topic": "Layanan",
+      "q": "Bagaimana kalau ada kunjungan yang terlewat?",
+      "a": "Jika anggota tim sakit atau berhalangan, kami kirim staf pengganti sehingga kunjungan tetap berjalan."
+    },
+    "trained": {
+      "topic": "Staf",
+      "q": "Apakah staf Anda terlatih dan diperiksa?",
+      "a": "Ya. Kami memeriksa KTP dan referensi, dan setiap anggota tim dilatih dengan daftar periksa kunjungan kami."
+    },
+    "problem": {
+      "topic": "Staf",
+      "q": "Siapa yang saya hubungi jika ada masalah?",
+      "a": "Kontak tunggal Anda, di WhatsApp. Kami membalas dalam 24 jam."
+    },
+    "pricing": {
+      "topic": "Harga dan pembayaran",
+      "q": "Bagaimana harga ditentukan?",
+      "a": "Berdasarkan ukuran properti (kamar tidur, kolam, dan taman) dan seberapa sering Anda membutuhkan kami. Kami konfirmasi harga akhir setelah survei properti singkat."
+    },
+    "payment": {
+      "topic": "Harga dan pembayaran",
+      "q": "Bagaimana cara membayar?",
+      "a": "Metode pembayaran akan dikonfirmasi dalam perjanjian layanan Anda."
+    },
+    "contract": {
+      "topic": "Harga dan pembayaran",
+      "q": "Apakah ada kontrak atau masa minimum?",
+      "a": "Setiap klien mendapat syarat tertulis yang jelas sebelum kami mulai."
+    },
+    "areas": {
+      "topic": "Area",
+      "q": "Area mana saja yang Anda layani?",
+      "a": "Uluwatu, Canggu, dan Tabanan (termasuk Pererenan). Setiap zona punya tim sendiri."
+    },
+    "more-areas": {
+      "topic": "Area",
+      "q": "Apakah Anda berencana menambah area?",
+      "a": "Ya, bertahap. Jika properti Anda di tempat lain, beri tahu kami lokasinya dan kami akan kabari apakah kami bisa membantu."
+    },
+    "start": {
+      "topic": "Memulai",
+      "q": "Seberapa cepat kita bisa mulai?",
+      "a": "Biasanya segera setelah kunjungan ke properti, begitu rencana Anda disepakati."
+    },
+    "after-quote": {
+      "topic": "Memulai",
+      "q": "Apa yang terjadi setelah saya mengirim permintaan penawaran?",
+      "a": "Kami membalas di WhatsApp dalam 24 jam, mengatur kunjungan singkat ke properti, menyepakati rencana dan harga, lalu tim Anda mulai bekerja."
+    }
   }
 }

@@ -13,7 +13,7 @@ import HeroSlides from '../components/HeroSlides.astro';
 import BlurText from '../components/BlurText.astro';
 import ChatSim from '../components/ChatSim.astro';
 import { photo, altsFor } from '../lib/photos';
-import { getServices, getPackages } from '../lib/content';
+import { getServices, getPackages, getAreas } from '../lib/content';
 import { waLink } from '../config';
 import { getLang, useT, pick, localePath } from '../i18n';
 
@@ -23,14 +23,15 @@ const alts = altsFor(lang);
 const L = (p: string) => localePath(lang, p);
 const services = await getServices(lang);
 const packages = await getPackages(lang);
+const areas = await getAreas(lang);
 // Crops from the HOUSEKEEPERS folder: every face in the photo is kept (src/assets/photos/hk-*.jpg). Sample photos.
 const heroPeople = ['hk-0', 'hk-5', 'hk-2', 'hk-1', 'hk-7', 'hk-4', 'hk-3', 'hk-6'];
 const heroSlides = ['villa-pool', 'villa-suite', 'pool-garden', 'bedroom-timber', 'pool-cabana', 'garden-villa', 'pool-lush'];
 
 const c = pick(lang, {
   en: {
-    title: 'Villa Care in Uluwatu & Canggu, Bali',
-    description: 'Villa housekeeping, pool care, garden and maintenance in Uluwatu & Canggu. Photo report after every visit. Get a free quote in 90 seconds.',
+    title: 'Villa Care in Uluwatu, Canggu & Tabanan',
+    description: 'Villa housekeeping, pool care, garden and maintenance in Uluwatu, Canggu & Tabanan. Photo report after every visit. Get a free quote in 90 seconds.',
     h1a: ['Your', 'property'], h1b: ['in good', 'hands.'],
     intro: 'Bali Property Care looks after villas, homes and small businesses in Uluwatu and Canggu, Bali. Our vetted local crews handle housekeeping, pool care, garden maintenance and repairs, and send a photo report after every visit. Packages start from Rp 2,000,000 per month for a 1–2 bedroom villa.',
     start: 'Start in 90 Seconds',
@@ -45,13 +46,12 @@ const c = pick(lang, {
     pkCustom: 'Need something different? We build custom plans.', pkAll: 'Compare all packages',
     baEyebrow: 'Before and after', baTitle: 'The difference', baTone: 'a visit makes.', baText: 'Drag the handle to compare.',
     baLabels: ['Pool', 'Garden', 'Bedroom'],
-    arEyebrow: 'Service areas', arTitle: 'Uluwatu and Canggu.', arTone: 'Two zones, two crews.', arLink: 'See the areas we cover',
-    crew: ['Uluwatu crew', 'Canggu crew'],
+    arEyebrow: 'Service areas', arTitle: 'Uluwatu, Canggu and Tabanan.', arTone: 'Three zones, three crews.', arLink: 'See the areas we cover',
     ctaText: "We reply within 24 hours. Tell us about your villa and we'll send a plan and a price.",
   },
   id: {
-    title: 'Perawatan Villa di Uluwatu & Canggu, Bali',
-    description: 'Housekeeping villa, perawatan kolam, taman dan pemeliharaan di Uluwatu & Canggu. Laporan foto setelah setiap kunjungan. Minta penawaran gratis dalam 90 detik.',
+    title: 'Perawatan Villa di Uluwatu, Canggu & Tabanan',
+    description: 'Housekeeping villa, perawatan kolam, taman, dan pemeliharaan di Uluwatu, Canggu & Tabanan. Laporan foto tiap kunjungan. Penawaran gratis 90 detik.',
     h1a: ['Properti', 'Anda'], h1b: ['di', 'tangan aman.'],
     intro: 'Bali Property Care merawat villa, rumah, dan usaha kecil di Uluwatu dan Canggu, Bali. Tim lokal kami yang telah diseleksi menangani housekeeping, perawatan kolam, perawatan taman, dan perbaikan, lalu mengirim laporan foto setelah setiap kunjungan. Paket mulai dari Rp 2.000.000 per bulan untuk villa 1–2 kamar tidur.',
     start: 'Mulai dalam 90 Detik',
@@ -66,15 +66,14 @@ const c = pick(lang, {
     pkCustom: 'Butuh yang berbeda? Kami buatkan paket khusus.', pkAll: 'Bandingkan semua paket',
     baEyebrow: 'Sebelum dan sesudah', baTitle: 'Perbedaan yang', baTone: 'dihasilkan satu kunjungan.', baText: 'Geser pegangan untuk membandingkan.',
     baLabels: ['Kolam', 'Taman', 'Kamar tidur'],
-    arEyebrow: 'Area layanan', arTitle: 'Uluwatu dan Canggu.', arTone: 'Dua zona, dua tim.', arLink: 'Lihat area yang kami layani',
-    crew: ['Tim Uluwatu', 'Tim Canggu'],
+    arEyebrow: 'Area layanan', arTitle: 'Uluwatu, Canggu, dan Tabanan.', arTone: 'Tiga zona, tiga tim.', arLink: 'Lihat area yang kami layani',
     ctaText: 'Kami membalas dalam 24 jam. Ceritakan tentang villa Anda dan kami kirim rencana beserta harganya.',
   },
   ru: {
-    title: 'Уход за виллами в Улувату и Чангу, Бали',
-    description: 'Уборка вилл, уход за бассейном, садом и обслуживание в Улувату и Чангу. Фотоотчёт после каждого визита. Бесплатный расчёт за 90 секунд.',
+    title: 'Уход за виллами в Улувату, Чангу и Табанане',
+    description: 'Уборка вилл, уход за бассейном, садом и обслуживание в Улувату, Чангу и Табанане. Фотоотчёт после каждого визита. Бесплатный расчёт за 90 секунд.',
     h1a: ['Ваша', 'недвижимость'], h1b: ['в', 'надёжных руках.'],
-    intro: 'Bali Property Care заботится о виллах, домах и малом бизнесе в Улувату и Чангу на Бали. Наши проверенные местные бригады занимаются уборкой, уходом за бассейном и садом, мелким ремонтом и присылают фотоотчёт после каждого визита. Пакеты от Rp 2 000 000 в месяц для виллы с 1–2 спальнями.',
+    intro: 'Bali Property Care заботится о виллах, домах и малом бизнесе в Улувату, Чангу и Табанане на Бали. Наши проверенные местные бригады занимаются уборкой, уходом за бассейном и садом, мелким ремонтом и присылают фотоотчёт после каждого визита. Пакеты от Rp 2 000 000 в месяц для виллы с 1–2 спальнями.',
     start: 'Начать за 90 секунд',
     trust: ['Надёжные руки, тщательно проверенные', 'Подтверждение после каждого визита', 'Всегда на связи, ничего не упущено', 'Один контакт, без напоминаний'],
     svcEyebrow: 'Услуги', svcTitle: 'Четыре услуги.', svcTone: 'Одна команда.', svcText: 'Ежемесячные пакеты или разовые работы под вашу виллу. Все объекты разные, расскажите, что вам нужно.',
@@ -87,8 +86,7 @@ const c = pick(lang, {
     pkCustom: 'Нужно что-то другое? Составим индивидуальный план.', pkAll: 'Сравнить все пакеты',
     baEyebrow: 'До и после', baTitle: 'Какая разница', baTone: 'после одного визита.', baText: 'Потяните ползунок, чтобы сравнить.',
     baLabels: ['Бассейн', 'Сад', 'Спальня'],
-    arEyebrow: 'Зоны обслуживания', arTitle: 'Улувату и Чангу.', arTone: 'Две зоны, две бригады.', arLink: 'Где мы работаем',
-    crew: ['Бригада в Улувату', 'Бригада в Чангу'],
+    arEyebrow: 'Зоны обслуживания', arTitle: 'Улувату, Чангу и Табанан.', arTone: 'Три зоны, три бригады.', arLink: 'Где мы работаем',
     ctaText: 'Отвечаем в течение 24 часов. Расскажите о своей вилле, и мы пришлём план и цену.',
   },
 });
@@ -227,16 +225,13 @@ const prIcons = ['clock', 'chat', 'camera', 'users'];
         <AreaMap class="mt-6" />
         <a href={L('/areas')} class="btn btn-line mt-6 self-start">{c.arLink} <Icon name="arrow" class="arrow" /></a>
       </div>
-      <div class="grid gap-3 sm:grid-rows-2">
-        {[
-          { img: 'villa-suite', area: c.crew[0], places: 'Pecatu, Bingin, Ungasan' },
-          { img: 'pool-lush', area: c.crew[1], places: 'Berawa, Pererenan, Batu Bolong, Echo Beach' },
-        ].map((z, i) => (
-          <figure class="relative min-h-60 overflow-hidden rounded-[var(--radius-card)]" data-reveal={i}>
-            <Image src={photo(z.img)} alt={alts[z.img] ?? ''} widths={[500, 900]} sizes="(min-width:1024px) 40vw, 100vw" class="absolute inset-0 size-full object-cover" />
+      <div class="grid gap-3">
+        {areas.map((z, i) => (
+          <figure class="relative min-h-52 overflow-hidden rounded-[var(--radius-card)]" data-reveal={i}>
+            <Image src={photo(z.data.photo)} alt={alts[z.data.photo] ?? ''} widths={[500, 900]} sizes="(min-width:1024px) 40vw, 100vw" class="absolute inset-0 size-full object-cover [object-position:50%_70%]" />
             <figcaption class="glass absolute inset-x-3 bottom-3 rounded-2xl px-4 py-3">
-              <span class="block font-medium text-deep">{z.area}</span>
-              <span class="block text-sm text-muted">{z.places}</span>
+              <span class="block font-medium text-deep">{z.data.name}</span>
+              <span class="block text-sm text-muted">{z.data.neighbourhoods.join(', ')}</span>
             </figcaption>
           </figure>
         ))}

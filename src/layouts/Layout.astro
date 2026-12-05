@@ -20,7 +20,8 @@ const t = useT(lang);
 const origin = (Astro.site ?? site.url).toString().replace(/\/$/, '');
 const altLinks = alternates ? locales.map((l) => ({ l, href: origin + switchPath(Astro.url.pathname, l) })) : [];
 
-const fullTitle = `${title} | ${site.name}`;
+// Search results cut titles at about 60-65 characters: keep the brand only when it fits.
+const fullTitle = title.length + site.name.length + 3 > 65 ? title : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const ogImage = new URL(image, Astro.site ?? site.url).href;
 

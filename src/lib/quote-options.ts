@@ -5,6 +5,7 @@ export type Option = { value: string; label: string };
 export const locations: Option[] = [
   { value: 'uluwatu', label: 'Uluwatu' },
   { value: 'canggu', label: 'Canggu' },
+  { value: 'tabanan', label: 'Tabanan / Pererenan' },
   { value: 'other', label: 'Other (type area)' },
 ];
 export const propertyTypes: Option[] = [

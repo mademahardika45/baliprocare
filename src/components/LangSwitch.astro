@@ -1,29 +1,97 @@
 ---
-import { locales, switchPath, useT, getLang } from '../i18n';
+// Language switcher with flags.
+//  variant="menu": one compact button (current flag) that opens a small list. Used in the header next to "Get a Quote".
+//  variant="row":  the three flags in a row. Used in the mobile menu and the footer.
+import { locales, switchPath, useT, getLang, type Locale } from '../i18n';
 
-interface Props { tone?: 'light' | 'dark'; class?: string }
-const { tone = 'light', class: cls = '' } = Astro.props;
+interface Props { variant?: 'menu' | 'row'; tone?: 'light' | 'dark'; class?: string }
+const { variant = 'menu', tone = 'light', class: cls = '' } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = useT(lang);
-const short: Record<string, string> = { en: 'EN', id: 'ID', ru: 'RU' };
-const base = tone === 'dark'
-  ? 'text-mist/70 hover:text-white aria-[current=true]:bg-white/15 aria-[current=true]:text-white'
-  : 'text-deep/70 hover:text-deep aria-[current=true]:bg-white aria-[current=true]:text-deep';
+const short: Record<Locale, string> = { en: 'EN', id: 'ID', ru: 'RU' };
+const href = (l: Locale) => switchPath(Astro.url.pathname, l) + Astro.url.search;
 ---
-<div class:list={['inline-flex items-center gap-0.5 text-[12px] font-medium tracking-wide', cls]} role="group" aria-label={t.lang.label}>
-  {locales.map((l) => (
-    <a
-      href={switchPath(Astro.url.pathname, l) + Astro.url.search}
-      hreflang={l}
-      lang={l}
-      data-lang={l}
-      title={t.lang[l]}
-      aria-label={t.lang[l]}
-      aria-current={l === lang ? 'true' : undefined}
-      class:list={['rounded-full px-2.5 py-1 transition', base]}
-    >{short[l]}</a>
-  ))}
-</div>
+<Fragment>
+  {/* Flag artwork (3:2), reused by symbol so the page carries each drawing once */}
+  {variant === 'menu' && (
+  <svg width="0" height="0" aria-hidden="true" class="absolute">
+    <defs>
+      <symbol id="flag-en" viewBox="0 0 30 20">
+        <rect width="30" height="20" fill="#012169" />
+        <path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4" />
+        <path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.6" />
+        <path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6.5" />
+        <path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.6" />
+      </symbol>
+      <symbol id="flag-id" viewBox="0 0 30 20">
+        <rect width="30" height="10" fill="#E70011" />
+        <rect y="10" width="30" height="10" fill="#fff" />
+      </symbol>
+      <symbol id="flag-ru" viewBox="0 0 30 20">
+        <rect width="30" height="6.67" fill="#fff" />
+        <rect y="6.67" width="30" height="6.67" fill="#0039A6" />
+        <rect y="13.33" width="30" height="6.67" fill="#D52B1E" />
+      </symbol>
+    </defs>
+  </svg>
+  )}
+
+  {variant === 'menu' ? (
+    <div class:list={['lang-menu relative', cls]}>
+      <button
+        type="button"
+        class="lang-btn inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full text-[13px] font-medium text-deep ring-1 ring-deep/20 ring-inset transition hover:bg-white sm:h-11 sm:w-auto sm:px-3"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-label={`${t.lang.label}: ${t.lang[lang]}`}
+      >
+        <svg viewBox="0 0 30 20" class="h-[15px] w-[22px] rounded-[3px] shadow-[0_0_0_1px_rgba(16,37,47,.15)]"><use href={`#flag-${lang}`} /></svg>
+        <span class="hidden sm:inline">{short[lang]}</span>
+        <svg viewBox="0 0 12 12" class="hidden size-2.5 text-muted sm:block" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+      </button>
+      <ul hidden class="lang-list glass absolute right-0 z-[60] mt-2 grid min-w-44 gap-0.5 rounded-2xl p-1.5 shadow-lg">
+        {locales.map((l) => (
+          <li>
+            <a
+              href={href(l)}
+              hreflang={l}
+              lang={l}
+              data-lang={l}
+              aria-current={l === lang ? 'true' : undefined}
+              class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] whitespace-nowrap text-deep transition hover:bg-white/80 aria-[current=true]:bg-white"
+            >
+              <svg viewBox="0 0 30 20" class="h-[15px] w-[22px] shrink-0 rounded-[3px] shadow-[0_0_0_1px_rgba(16,37,47,.15)]"><use href={`#flag-${l}`} /></svg>
+              {t.lang[l]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ) : (
+    <div class:list={['inline-flex items-center gap-2', cls]} role="group" aria-label={t.lang.label}>
+      {locales.map((l) => (
+        <a
+          href={href(l)}
+          hreflang={l}
+          lang={l}
+          data-lang={l}
+          title={t.lang[l]}
+          aria-label={t.lang[l]}
+          aria-current={l === lang ? 'true' : undefined}
+          class:list={[
+            'inline-flex h-10 items-center gap-2 rounded-full px-3 text-[13px] font-medium transition',
+            tone === 'dark'
+              ? 'text-mist/80 ring-1 ring-mist/25 ring-inset hover:text-white aria-[current=true]:bg-white/15 aria-[current=true]:text-white'
+              : 'text-deep ring-1 ring-deep/15 ring-inset hover:bg-white aria-[current=true]:bg-white',
+          ]}
+        >
+          <svg viewBox="0 0 30 20" class="h-[14px] w-[21px] rounded-[3px] shadow-[0_0_0_1px_rgba(16,37,47,.15)]"><use href={`#flag-${l}`} /></svg>
+          {short[l]}
+        </a>
+      ))}
+    </div>
+  )}
+</Fragment>
 
 <script>
   // Remember an explicit choice so automatic detection never overrides it.
@@ -31,5 +99,15 @@ const base = tone === 'dark'
     a.addEventListener('click', () => {
       try { localStorage.setItem('bpc-lang', a.dataset.lang || 'en'); } catch {}
     });
+  });
+
+  // Dropdown open/close
+  document.querySelectorAll<HTMLElement>('.lang-menu').forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('.lang-btn')!;
+    const list = root.querySelector<HTMLElement>('.lang-list')!;
+    const set = (open: boolean) => { list.hidden = !open; btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); set(list.hidden); });
+    document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list.hidden) { set(false); btn.focus(); } });
   });
 </script>

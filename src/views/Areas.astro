@@ -16,28 +16,28 @@ const L = (p: string) => localePath(lang, p);
 const areas = await getAreas(lang);
 const c = pick(lang, {
   en: {
-    title: 'Service Areas: Uluwatu & Canggu',
-    description: 'We cover Uluwatu (Pecatu, Bingin, Ungasan) and Canggu (Berawa, Pererenan, Batu Bolong, Echo Beach), each with its own crew. Get a quote.',
-    eyebrow: 'Service areas', h1: 'Two zones.', tone: 'Each with its own crew.', crumb: 'Areas',
-    text: 'Uluwatu and Canggu are far apart, so each zone has a dedicated team that knows the area.',
+    title: 'Service Areas: Uluwatu, Canggu & Tabanan',
+    description: 'Villa care in Uluwatu (Pecatu, Bingin), Canggu (Berawa, Batu Bolong, Echo Beach) and Tabanan (Pererenan, Kedungu, Tanah Lot). Each zone has its own crew.',
+    eyebrow: 'Service areas', h1: 'Three zones.', tone: 'Each with its own crew.', crumb: 'Areas',
+    text: 'Uluwatu, Canggu and Tabanan each have a dedicated team that knows the area, so your crew is always close by.',
     zone: 'Zone', notTitle: 'Not in these areas?', notText: "Tell us where your property is and we'll let you know if we can help.", notCta: 'Tell us your area',
-    ctaChip: 'Uluwatu · Canggu', ctaTitle: 'Questions about', ctaTone: 'your area?',
+    ctaChip: 'Uluwatu · Canggu · Tabanan', ctaTitle: 'Questions about', ctaTone: 'your area?',
   },
   id: {
-    title: 'Area Layanan: Uluwatu & Canggu',
-    description: 'Kami melayani Uluwatu (Pecatu, Bingin, Ungasan) dan Canggu (Berawa, Pererenan, Batu Bolong, Echo Beach), masing-masing dengan timnya sendiri. Minta penawaran.',
-    eyebrow: 'Area layanan', h1: 'Dua zona.', tone: 'Masing-masing dengan timnya sendiri.', crumb: 'Area',
-    text: 'Uluwatu dan Canggu berjauhan, jadi setiap zona punya tim khusus yang mengenal wilayahnya.',
+    title: 'Area Layanan: Uluwatu, Canggu & Tabanan',
+    description: 'Perawatan villa di Uluwatu (Pecatu, Bingin), Canggu (Berawa, Batu Bolong), dan Tabanan (Pererenan, Kedungu, Tanah Lot). Tiap zona punya tim sendiri.',
+    eyebrow: 'Area layanan', h1: 'Tiga zona.', tone: 'Masing-masing dengan timnya sendiri.', crumb: 'Area',
+    text: 'Uluwatu, Canggu, dan Tabanan masing-masing punya tim khusus yang mengenal wilayahnya, jadi tim Anda selalu dekat.',
     zone: 'Zona', notTitle: 'Tidak di area ini?', notText: 'Beri tahu kami lokasi properti Anda dan kami kabari apakah kami bisa membantu.', notCta: 'Beri tahu area Anda',
-    ctaChip: 'Uluwatu · Canggu', ctaTitle: 'Pertanyaan tentang', ctaTone: 'area Anda?',
+    ctaChip: 'Uluwatu · Canggu · Tabanan', ctaTitle: 'Pertanyaan tentang', ctaTone: 'area Anda?',
   },
   ru: {
-    title: 'Зоны обслуживания: Улувату и Чангу',
-    description: 'Мы работаем в Улувату (Pecatu, Bingin, Ungasan) и Чангу (Berawa, Pererenan, Batu Bolong, Echo Beach), в каждой зоне своя бригада. Запросите расчёт.',
-    eyebrow: 'Зоны обслуживания', h1: 'Две зоны.', tone: 'В каждой своя бригада.', crumb: 'Зоны',
-    text: 'Улувату и Чангу далеко друг от друга, поэтому в каждой зоне работает отдельная команда, которая хорошо знает район.',
+    title: 'Зоны обслуживания: Улувату, Чангу и Табанан',
+    description: 'Уход за виллами в Улувату (Pecatu, Bingin), Чангу (Berawa, Batu Bolong) и Табанане (Pererenan, Kedungu, Tanah Lot). В каждой зоне своя бригада.',
+    eyebrow: 'Зоны обслуживания', h1: 'Три зоны.', tone: 'В каждой своя бригада.', crumb: 'Зоны',
+    text: 'В Улувату, Чангу и Табанане работают отдельные команды, которые хорошо знают свой район, поэтому ваша бригада всегда рядом.',
     zone: 'Зона', notTitle: 'Вашего района нет в списке?', notText: 'Сообщите, где находится ваш объект, и мы скажем, сможем ли помочь.', notCta: 'Указать свой район',
-    ctaChip: 'Улувату · Чангу', ctaTitle: 'Вопросы о', ctaTone: 'вашем районе?',
+    ctaChip: 'Улувату · Чангу · Табанан', ctaTitle: 'Вопросы о', ctaTone: 'вашем районе?',
   },
 });
 ---
